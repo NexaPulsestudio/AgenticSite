@@ -23,7 +23,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'run-locally',
     question: 'Does Agentic run locally?',
     answer: [
-      'The desktop application runs locally and works with your local project folders. The prompt and selected project context included in model requests are transmitted over HTTPS to the AI provider you configure; that provider's own data-handling and retention terms apply.',
+      'The desktop application runs locally and works with your local project folders. The prompt and selected project context included in model requests are transmitted over HTTPS to the AI provider you configure; that provider’s own data-handling and retention terms apply.',
     ],
   },
   {
@@ -44,7 +44,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'ai-providers',
     question: 'How do AI providers work?',
     answer: [
-      'You configure the provider, credentials, and compatible endpoint in settings. Agentic sends model requests and the selected context needed for those requests to that provider. Review the provider's privacy, data-use, and retention terms before submitting sensitive project material.',
+      'You configure the provider, credentials, and compatible endpoint in settings. Agentic sends model requests and the selected context needed for those requests to that provider. Review the provider’s privacy, data-use, and retention terms before submitting sensitive project material.',
     ],
   },
   {
