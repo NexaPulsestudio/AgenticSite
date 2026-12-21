@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Wordmark } from './Wordmark';
-import { buildHashHref, type PageId } from '../utils/router';
+import { buildPathHref, type PageId } from '../utils/router';
 
 interface NavbarProps {
   currentPage: PageId;
@@ -38,7 +38,7 @@ export function Navbar({ currentPage }: NavbarProps) {
     <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#0d0d0e]">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
         <a
-          href="#/"
+          href={buildPathHref('home')}
           aria-label="Agentic Systems Home"
           className="inline-flex items-center whitespace-nowrap shrink-0 py-1 focus-visible:outline-2"
         >
@@ -54,7 +54,7 @@ export function Navbar({ currentPage }: NavbarProps) {
             return (
               <a
                 key={item.id}
-                href={buildHashHref(item.id)}
+                href={buildPathHref(item.id)}
                 aria-current={isActive ? 'page' : undefined}
                 className={`relative py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
                   isActive
@@ -76,7 +76,7 @@ export function Navbar({ currentPage }: NavbarProps) {
 
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href={buildHashHref('download')}
+            href={buildPathHref('download')}
             className="hidden sm:inline-flex items-center justify-center rounded-md bg-[#f4f4f5] px-4 py-2 text-sm font-medium text-[#0d0d0e] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-white"
           >
             Download
@@ -111,7 +111,7 @@ export function Navbar({ currentPage }: NavbarProps) {
               return (
                 <a
                   key={item.id}
-                  href={buildHashHref(item.id)}
+                  href={buildPathHref(item.id)}
                   onClick={() => setMobileMenuOpen(false)}
                   aria-current={isActive ? 'page' : undefined}
                   className={`flex min-h-[44px] items-center justify-between rounded-md px-3 py-2 text-sm font-medium transition-colors duration-150 ${
@@ -131,7 +131,7 @@ export function Navbar({ currentPage }: NavbarProps) {
             <div className="my-2 border-t border-[#252529]" />
 
             <a
-              href={buildHashHref('faq')}
+              href={buildPathHref('faq')}
               onClick={() => setMobileMenuOpen(false)}
               className="flex min-h-[44px] items-center rounded-md px-3 py-2 text-sm font-medium text-[#b4b4bc] hover:bg-[#18181b] hover:text-[#f4f4f5]"
             >
@@ -140,7 +140,7 @@ export function Navbar({ currentPage }: NavbarProps) {
 
             <div className="pt-3">
               <a
-                href={buildHashHref('download')}
+                href={buildPathHref('download')}
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#f4f4f5] px-4 py-2.5 text-sm font-medium text-[#0d0d0e] hover:bg-white"
               >
@@ -153,3 +153,4 @@ export function Navbar({ currentPage }: NavbarProps) {
     </header>
   );
 }
+

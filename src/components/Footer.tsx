@@ -1,4 +1,4 @@
-import { buildHashHref } from '../utils/router';
+import { buildPathHref } from '../utils/router';
 import { Wordmark } from './Wordmark';
 
 export function Footer() {
@@ -7,7 +7,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="space-y-4 md:col-span-6">
-            <a href="#/" className="inline-block"><Wordmark size="sm" /></a>
+            <a href={buildPathHref('home')} className="inline-block"><Wordmark size="sm" /></a>
             <p className="max-w-md text-sm leading-relaxed text-[#a1a1aa]">
               A Windows desktop workspace for directing coordinated AI agents
               through software development tasks, with project tools,
@@ -18,17 +18,17 @@ export function Footer() {
             <div className="space-y-3">
               <h2 className="text-xs font-semibold tracking-wider text-[#f4f4f5]">Product</h2>
               <ul className="space-y-2.5 text-sm text-[#a1a1aa]">
-                <li><a href={buildHashHref('features')} className="transition-colors hover:text-[#f4f4f5]">Features</a></li>
-                <li><a href={buildHashHref('how-it-works')} className="transition-colors hover:text-[#f4f4f5]">How It Works</a></li>
-                <li><a href={buildHashHref('download')} className="transition-colors hover:text-[#f4f4f5]">Download status</a></li>
-                <li><a href={buildHashHref('releases')} className="transition-colors hover:text-[#f4f4f5]">Releases</a></li>
+                <li><a href={buildPathHref('features')} className="transition-colors hover:text-[#f4f4f5]">Features</a></li>
+                <li><a href={buildPathHref('how-it-works')} className="transition-colors hover:text-[#f4f4f5]">How It Works</a></li>
+                <li><a href={buildPathHref('download')} className="transition-colors hover:text-[#f4f4f5]">Download status</a></li>
+                <li><a href={buildPathHref('releases')} className="transition-colors hover:text-[#f4f4f5]">Releases</a></li>
               </ul>
             </div>
             <div className="space-y-3">
               <h2 className="text-xs font-semibold tracking-wider text-[#f4f4f5]">Resources</h2>
               <ul className="space-y-2.5 text-sm text-[#a1a1aa]">
-                <li><a href={buildHashHref('docs')} className="transition-colors hover:text-[#f4f4f5]">Documentation</a></li>
-                <li><a href={buildHashHref('faq')} className="transition-colors hover:text-[#f4f4f5]">FAQ</a></li>
+                <li><a href={buildPathHref('docs')} className="transition-colors hover:text-[#f4f4f5]">Documentation</a></li>
+                <li><a href={buildPathHref('faq')} className="transition-colors hover:text-[#f4f4f5]">FAQ</a></li>
               </ul>
             </div>
           </div>
@@ -41,3 +41,4 @@ export function Footer() {
     </footer>
   );
 }
+

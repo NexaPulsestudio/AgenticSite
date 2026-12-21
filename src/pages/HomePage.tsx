@@ -1,7 +1,7 @@
-import { ArrowRight, ArrowDownToLine, BookOpen, ChevronRight } from 'lucide-react';
+﻿import { ArrowRight, ArrowDownToLine, BookOpen, ChevronRight } from 'lucide-react';
 import { ProductShowcase } from '../components/ProductShowcase';
 import { HOMEPAGE_CAPABILITIES, HOMEPAGE_WORKFLOW } from '../data/features';
-import { buildHashHref } from '../utils/router';
+import { buildPathHref } from '../utils/router';
 
 export function HomePage() {
   return (
@@ -22,14 +22,14 @@ export function HomePage() {
 
               <div className="mt-7 flex flex-wrap items-center gap-3.5">
                 <a
-                  href={buildHashHref('download')}
+                  href={buildPathHref('download')}
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#f4f4f5] px-5 py-2.5 text-sm font-medium text-[#0d0d0e] whitespace-nowrap transition-colors duration-150 hover:bg-white"
                 >
                   <ArrowDownToLine size={16} aria-hidden="true" />
                   <span>Check release availability</span>
                 </a>
                 <a
-                  href={buildHashHref('docs')}
+                  href={buildPathHref('docs')}
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-[#36363c] bg-[#141416] px-5 py-2.5 text-sm font-medium text-[#f4f4f5] whitespace-nowrap transition-colors duration-150 hover:border-[#52525b] hover:bg-[#1a1a1d]"
                 >
                   <BookOpen size={16} aria-hidden="true" />
@@ -55,7 +55,7 @@ export function HomePage() {
               </h2>
             </div>
             <a
-              href={buildHashHref('features')}
+              href={buildPathHref('features')}
               className="inline-flex items-center gap-1.5 text-sm font-medium text-[#d4d4d8] whitespace-nowrap hover:text-white transition-colors"
             >
               <span>Inspect all capabilities</span>
@@ -93,7 +93,7 @@ export function HomePage() {
               </h2>
             </div>
             <a
-              href={buildHashHref('how-it-works')}
+              href={buildPathHref('how-it-works')}
               className="inline-flex items-center gap-1.5 text-sm font-medium text-[#d4d4d8] whitespace-nowrap hover:text-white transition-colors"
             >
               <span>View full 7-step lifecycle</span>
@@ -240,10 +240,10 @@ export function HomePage() {
 
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#252529] pt-3 text-xs text-[#7c7c85]">
                   <span>
-                    Illustrative layout — media demonstrations will be published alongside Windows releases
+                    Illustrative layout â€” media demonstrations will be published alongside Windows releases
                   </span>
                   <a
-                    href={buildHashHref('docs', 'understanding-the-dashboard')}
+                    href={buildPathHref('docs', 'understanding-the-dashboard')}
                     className="font-medium text-[#b4b4bc] hover:text-[#f4f4f5] transition-colors"
                   >
                     Read dashboard documentation
@@ -271,14 +271,14 @@ export function HomePage() {
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <a
-                href={buildHashHref('download')}
+                href={buildPathHref('download')}
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#f4f4f5] px-5 py-2.5 text-sm font-medium text-[#0d0d0e] whitespace-nowrap transition-colors duration-150 hover:bg-white"
               >
                 <ArrowDownToLine size={16} aria-hidden="true" />
                 <span>Download for Windows</span>
               </a>
               <a
-                href={buildHashHref('docs')}
+                href={buildPathHref('docs')}
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-[#36363c] bg-[#1a1a1d] px-5 py-2.5 text-sm font-medium text-[#f4f4f5] whitespace-nowrap transition-colors duration-150 hover:border-[#52525b] hover:bg-[#212125]"
               >
                 <span>Read Documentation</span>
@@ -290,3 +290,4 @@ export function HomePage() {
     </div>
   );
 }
+

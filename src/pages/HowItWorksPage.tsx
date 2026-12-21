@@ -1,7 +1,7 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { ArrowDownToLine, ArrowRight } from 'lucide-react';
 import { LIFECYCLE_STAGES } from '../data/features';
-import { buildHashHref } from '../utils/router';
+import { buildPathHref } from '../utils/router';
 
 export function HowItWorksPage() {
   const [activeStep, setActiveStep] = useState(0);
@@ -135,14 +135,14 @@ export function HowItWorksPage() {
             </div>
             <div className="flex flex-wrap gap-3">
               <a
-                href={buildHashHref('docs', 'starting-development-tasks')}
+                href={buildPathHref('docs', 'starting-development-tasks')}
                 className="inline-flex items-center gap-1.5 rounded-md border border-[#36363c] bg-[#141416] px-4 py-2 text-sm font-medium text-[#f4f4f5] hover:bg-[#1a1a1d]"
               >
                 <span>Task Guide</span>
                 <ArrowRight size={14} aria-hidden="true" />
               </a>
               <a
-                href={buildHashHref('download')}
+                href={buildPathHref('download')}
                 className="inline-flex items-center gap-2 rounded-md bg-[#f4f4f5] px-4 py-2 text-sm font-medium text-[#0d0d0e] hover:bg-white"
               >
                 <ArrowDownToLine size={14} aria-hidden="true" />
@@ -176,3 +176,4 @@ export function HowItWorksPage() {
     </div>
   );
 }
+

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+﻿import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -14,7 +14,7 @@ import {
   getAdjacentArticles,
   searchDocumentation,
 } from '../utils/docsSearch';
-import { buildHashHref } from '../utils/router';
+import { buildPathHref } from '../utils/router';
 
 interface DocsPageProps {
   docSlug?: string;
@@ -132,7 +132,7 @@ export function DocsPage({ docSlug }: DocsPageProps) {
                         return (
                           <li key={item.slug}>
                             <a
-                              href={buildHashHref('docs', item.slug)}
+                              href={buildPathHref('docs', item.slug)}
                               onClick={() => setMobileNavOpen(false)}
                               aria-current={isCurrent ? 'page' : undefined}
                               className={`block rounded px-2.5 py-1.5 text-sm transition-colors duration-150 ${
@@ -195,13 +195,13 @@ export function DocsPage({ docSlug }: DocsPageProps) {
                     {searchResults.map(({ article, matchSource }) => (
                       <li key={article.slug}>
                         <a
-                          href={buildHashHref('docs', article.slug)}
+                          href={buildPathHref('docs', article.slug)}
                           onClick={() => setSearchQuery('')}
                           className="block rounded-lg border border-[#252529] bg-[#141416] p-5 transition-colors duration-150 hover:border-[#3f3f46] hover:bg-[#18181b]"
                         >
                           <div className="flex flex-wrap items-center gap-2 text-xs text-[#7c7c85]">
                             <span>{article.categoryTitle}</span>
-                            <span aria-hidden="true">·</span>
+                            <span aria-hidden="true">Â·</span>
                             <span>Matched in {matchSource}</span>
                           </div>
                           <h3 className="mt-1.5 text-base font-semibold text-[#f4f4f5]">
@@ -282,7 +282,7 @@ export function DocsPage({ docSlug }: DocsPageProps) {
                   <div>
                     {previous && (
                       <a
-                        href={buildHashHref('docs', previous.slug)}
+                        href={buildPathHref('docs', previous.slug)}
                         className="flex h-full flex-col justify-between rounded-lg border border-[#252529] bg-[#141416] p-4 transition-colors duration-150 hover:border-[#3f3f46] hover:bg-[#18181b]"
                       >
                         <span className="inline-flex items-center gap-1.5 text-xs text-[#7c7c85]">
@@ -298,7 +298,7 @@ export function DocsPage({ docSlug }: DocsPageProps) {
                   <div>
                     {next && (
                       <a
-                        href={buildHashHref('docs', next.slug)}
+                        href={buildPathHref('docs', next.slug)}
                         className="flex h-full flex-col items-end justify-between rounded-lg border border-[#252529] bg-[#141416] p-4 text-right transition-colors duration-150 hover:border-[#3f3f46] hover:bg-[#18181b]"
                       >
                         <span className="inline-flex items-center gap-1.5 text-xs text-[#7c7c85]">
@@ -320,3 +320,4 @@ export function DocsPage({ docSlug }: DocsPageProps) {
     </div>
   );
 }
+

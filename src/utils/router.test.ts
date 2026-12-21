@@ -1,30 +1,32 @@
-import test from 'node:test';
+﻿import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildHashHref, parseHashRoute } from './router';
+import { buildPathHref, parsePathRoute } from './router';
 
-test('parseHashRoute maps empty and root hashes to home', () => {
-  assert.deepEqual(parseHashRoute(''), { page: 'home' });
-  assert.deepEqual(parseHashRoute('#/'), { page: 'home' });
+test('parsePathRoute maps the site root to home', () => {
+  assert.deepEqual(parsePathRoute('/'), { page: 'home' });
+  assert.deepEqual(parsePathRoute('/AgenticSite/', '/AgenticSite/'), { page: 'home' });
 });
 
-test('parseHashRoute resolves top-level and documentation article slugs', () => {
-  assert.deepEqual(parseHashRoute('#/features'), { page: 'features' });
-  assert.deepEqual(parseHashRoute('#/how-it-works'), { page: 'how-it-works' });
-  assert.deepEqual(parseHashRoute('#/download'), { page: 'download' });
-  assert.deepEqual(parseHashRoute('#/releases'), { page: 'releases' });
-  assert.deepEqual(parseHashRoute('#/faq'), { page: 'faq' });
-  assert.deepEqual(parseHashRoute('#/community'), { page: 'home' });
-  assert.deepEqual(parseHashRoute('#/docs/video-understanding'), {
+test('parsePathRoute resolves public pages and documentation articles', () => {
+  assert.deepEqual(parsePathRoute('/features/'), { page: 'features' });
+  assert.deepEqual(parsePathRoute('/how-it-works/'), { page: 'how-it-works' });
+  assert.deepEqual(parsePathRoute('/download/'), { page: 'download' });
+  assert.deepEqual(parsePathRoute('/releases/'), { page: 'releases' });
+  assert.deepEqual(parsePathRoute('/faq/'), { page: 'faq' });
+  assert.deepEqual(parsePathRoute('/docs/video-understanding/'), {
     page: 'docs',
     docSlug: 'video-understanding',
   });
 });
 
-test('buildHashHref formats GitHub Pages-compatible hash links', () => {
-  assert.equal(buildHashHref('home'), '#/');
-  assert.equal(buildHashHref('download'), '#/download');
-  assert.equal(
-    buildHashHref('docs', 'first-launch'),
-    '#/docs/first-launch',
-  );
+test('parsePathRoute resolves known error routes and unknown paths', () => {
+  assert.deepEqual(parsePathRoute('/errors/503/'), { page: 'error', errorCode: 503 });
+  assert.deepEqual(parsePathRoute('/not-a-real-page/'), { page: 'error', errorCode: 404 });
+});
+
+test('buildPathHref returns crawlable GitHub Pages paths', () => {
+  assert.equal(buildPathHref('home'), '/');
+  assert.equal(buildPathHref('download'), '/download/');
+  assert.equal(buildPathHref('docs', 'first-launch'), '/docs/first-launch/');
+  assert.equal(buildPathHref('error', '503'), '/errors/503/');
 });

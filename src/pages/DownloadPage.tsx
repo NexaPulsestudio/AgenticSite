@@ -1,5 +1,5 @@
-import { CompatibilityCheckWidget } from '../components/CompatibilityCheckWidget';
-import { buildHashHref } from '../utils/router';
+﻿import { CompatibilityCheckWidget } from '../components/CompatibilityCheckWidget';
+import { buildPathHref } from '../utils/router';
 
 export function DownloadPage() {
   return (
@@ -26,7 +26,7 @@ export function DownloadPage() {
             The planned Windows distribution formats are a standard installer and a
             standalone portable package. Neither is available yet.
           </p>
-          <a href={buildHashHref('releases')} className="mt-6 inline-flex min-h-[40px] items-center rounded-md border border-[#36363c] bg-[#1a1a1d] px-4 py-2 text-sm font-medium text-[#f4f4f5] transition-colors hover:bg-[#212125]">
+          <a href={buildPathHref('releases')} className="mt-6 inline-flex min-h-[40px] items-center rounded-md border border-[#36363c] bg-[#1a1a1d] px-4 py-2 text-sm font-medium text-[#f4f4f5] transition-colors hover:bg-[#212125]">
             View release status
           </a>
         </div>
@@ -42,3 +42,4 @@ export function DownloadPage() {
     </div>
   );
 }
+

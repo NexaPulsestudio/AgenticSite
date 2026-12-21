@@ -1,4 +1,4 @@
-import { buildHashHref } from '../utils/router';
+﻿import { buildPathHref } from '../utils/router';
 
 export function ReleasesPage() {
   return (
@@ -20,7 +20,7 @@ export function ReleasesPage() {
             release is published, this page will show its version, publication date,
             release notes, known issues, and available download assets.
           </p>
-          <a href={buildHashHref('download')} className="mt-6 inline-flex min-h-[40px] items-center rounded-md bg-[#f4f4f5] px-4 py-2 text-sm font-medium text-[#0d0d0e] transition-colors hover:bg-white">
+          <a href={buildPathHref('download')} className="mt-6 inline-flex min-h-[40px] items-center rounded-md bg-[#f4f4f5] px-4 py-2 text-sm font-medium text-[#0d0d0e] transition-colors hover:bg-white">
             View download status
           </a>
         </div>
@@ -28,3 +28,4 @@ export function ReleasesPage() {
     </div>
   );
 }
+

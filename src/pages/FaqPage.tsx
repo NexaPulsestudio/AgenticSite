@@ -1,7 +1,7 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { FAQ_ITEMS } from '../data/faq';
-import { buildHashHref } from '../utils/router';
+import { buildPathHref } from '../utils/router';
 
 export function FaqPage() {
   const [openIds, setOpenIds] = useState<string[]>([FAQ_ITEMS[0].id]);
@@ -101,7 +101,7 @@ export function FaqPage() {
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
             <a
-              href={buildHashHref('docs')}
+              href={buildPathHref('docs')}
               className="inline-flex min-h-[40px] items-center rounded-md bg-[#f4f4f5] px-4 py-2 text-sm font-medium text-[#0d0d0e] hover:bg-white"
             >
               Documentation
@@ -112,3 +112,4 @@ export function FaqPage() {
     </div>
   );
 }
+

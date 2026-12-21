@@ -1,38 +1,55 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { DocsPage } from './pages/DocsPage';
 import { DownloadPage } from './pages/DownloadPage';
+import { ErrorPage } from './pages/ErrorPage';
 import { FaqPage } from './pages/FaqPage';
 import { FeaturesPage } from './pages/FeaturesPage';
 import { HomePage } from './pages/HomePage';
 import { HowItWorksPage } from './pages/HowItWorksPage';
 import { ReleasesPage } from './pages/ReleasesPage';
+import { DOC_ARTICLES } from './data/documentation';
 import {
   getRouteTitle,
-  parseHashRoute,
+  parsePathRoute,
   type RouteState,
 } from './utils/router';
 
-export default function App() {
+interface AppProps {
+  initialRoute?: RouteState;
+}
+
+export default function App({ initialRoute }: AppProps) {
   const [route, setRoute] = useState<RouteState>(() =>
-    parseHashRoute(window.location.hash),
+    initialRoute ??
+    (typeof window !== 'undefined'
+      ? parsePathRoute(window.location.pathname)
+      : { page: 'home' }),
   );
 
   useEffect(() => {
-    const handleHashChange = () => {
-      const nextRoute = parseHashRoute(window.location.hash);
-      setRoute(nextRoute);
+    const handlePopState = () => {
+      setRoute(parsePathRoute(window.location.pathname));
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
 
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
   useEffect(() => {
     document.title = getRouteTitle(route);
   }, [route]);
+
+  const invalidDoc =
+    route.page === 'docs' &&
+    Boolean(route.docSlug) &&
+    !DOC_ARTICLES.some((article) => article.slug === route.docSlug);
+
+  if (route.page === 'error' || invalidDoc) {
+    return <ErrorPage code={invalidDoc ? 404 : route.errorCode ?? 404} />;
+  }
 
   const renderPage = () => {
     switch (route.page) {

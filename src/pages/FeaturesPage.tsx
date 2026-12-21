@@ -1,7 +1,7 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { FEATURE_DETAILS } from '../data/features';
-import { buildHashHref } from '../utils/router';
+import { buildPathHref } from '../utils/router';
 
 export function FeaturesPage() {
   const [selectedFeatureId, setSelectedFeatureId] = useState<string>(
@@ -99,7 +99,7 @@ export function FeaturesPage() {
                     Operational scope: {selected.boundaryNote}
                   </p>
                   <a
-                    href={buildHashHref('docs')}
+                    href={buildPathHref('docs')}
                     className="inline-flex items-center gap-1.5 text-xs font-medium text-[#f4f4f5] whitespace-nowrap hover:underline"
                   >
                     <span>Explore documentation</span>
@@ -132,7 +132,7 @@ export function FeaturesPage() {
                 </p>
                 <ul className="mt-4 space-y-1.5 border-t border-[#252529] pt-4 text-xs text-[#a1a1aa]">
                   {item.capabilities.map((cap) => (
-                    <li key={cap}>· {cap}</li>
+                    <li key={cap}>Â· {cap}</li>
                   ))}
                 </ul>
               </article>
@@ -143,3 +143,4 @@ export function FeaturesPage() {
     </div>
   );
 }
+
