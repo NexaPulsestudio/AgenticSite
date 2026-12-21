@@ -106,12 +106,6 @@ export function FaqPage() {
             >
               Documentation
             </a>
-            <a
-              href={buildHashHref('community')}
-              className="inline-flex min-h-[40px] items-center rounded-md border border-[#36363c] bg-[#1a1a1d] px-4 py-2 text-sm font-medium text-[#f4f4f5] hover:bg-[#212125]"
-            >
-              Community
-            </a>
           </div>
         </div>
       </section>

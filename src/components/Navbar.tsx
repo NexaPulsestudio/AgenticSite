@@ -35,7 +35,7 @@ export function Navbar({ currentPage }: NavbarProps) {
   }, [mobileMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#0b0b0d]/85 backdrop-blur-md shadow-[inset_0_-1px_0_rgba(255,255,255,0.04)]">
+    <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#0d0d0e]">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
         <a
           href="#/"
@@ -137,13 +137,6 @@ export function Navbar({ currentPage }: NavbarProps) {
             >
               FAQ
             </a>
-            <a
-              href={buildHashHref('community')}
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex min-h-[44px] items-center rounded-md px-3 py-2 text-sm font-medium text-[#b4b4bc] hover:bg-[#18181b] hover:text-[#f4f4f5]"
-            >
-              Community
-            </a>
 
             <div className="pt-3">
               <a
@@ -151,7 +144,7 @@ export function Navbar({ currentPage }: NavbarProps) {
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#f4f4f5] px-4 py-2.5 text-sm font-medium text-[#0d0d0e] hover:bg-white"
               >
-                Download for Windows
+                Check release status
               </a>
             </div>
           </div>
