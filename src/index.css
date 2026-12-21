@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Orbitron", "Bricolage Grotesque", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #0d0d0e;
+  --color-surface: #141416;
+  --color-surface-raised: #1a1a1d;
+  --color-surface-hover: #212125;
+  --color-border-subtle: #252529;
+  --color-border-strong: #36363c;
+  --color-ink-primary: #f4f4f5;
+  --color-ink-secondary: #b4b4bc;
+  --color-ink-muted: #7c7c85;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #09090b;
+    color: var(--color-ink-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #09090b;
+    color: var(--color-ink-primary);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #e4e4e7;
+    outline-offset: 2px;
+  }
+}
+
+.glossy-backdrop {
+  background-color: #09090b;
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.14) 50%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 90% 52% at 50% -10%,
+      rgba(255, 255, 255, 0.09) 0%,
+      rgba(255, 255, 255, 0.03) 44%,
+      transparent 74%
+    ),
+    linear-gradient(
+      128deg,
+      rgba(255, 255, 255, 0.05) 0%,
+      rgba(255, 255, 255, 0.014) 26%,
+      rgba(0, 0, 0, 0) 48%,
+      rgba(255, 255, 255, 0.035) 70%,
+      rgba(0, 0, 0, 0.22) 100%
+    ),
+    radial-gradient(
+      ellipse 65% 45% at 88% 92%,
+      rgba(255, 255, 255, 0.04) 0%,
+      transparent 65%
+    );
+  background-size: 100% 1px, 100% 100%, 100% 100%, 100% 100%;
+  background-position: top center, center, center, center;
+  background-repeat: no-repeat;
+}
+
+@font-face {
+  font-family: "DSEG14-Classic";
+  src:
+    url("dseg/fonts/DSEG14-Classic/DSEG14Classic-Bold.woff2") format("woff2"),
+    url("dseg/fonts/DSEG14-Classic/DSEG14Classic-Bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+.wordmark-agentic {
+  font-family: "DSEG14-Classic", "Orbitron", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

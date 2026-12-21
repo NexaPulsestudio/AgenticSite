@@ -1,11 +1,26 @@
-<div align="center">
+# Agentic Systems Website
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Official customer website for **Agentic Systems**, deployed to GitHub Pages under the NexaPulse organization at:
 
-  <h1>Built with AI Studio</h2>
+`https://nexapulsestudio.github.io/Agentic-website/`
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Development
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+```bash
+npm install
+npm run dev
+```
 
-</div>
+## Verification & Build
+
+```bash
+npm run lint
+npx --yes tsx --test src/utils/releases.test.ts src/utils/docsSearch.test.ts src/utils/router.test.ts src/utils/compatibility.test.ts
+VITE_BASE_PATH=/Agentic-website/ npm run build
+```
+
+## Deployment
+
+Pushes to `main` automatically trigger `.github/workflows/deploy.yml` to type-check, test, build with `/Agentic-website/` base path, and publish `./dist` to GitHub Pages.
+
+Windows application releases and downloadable assets are queried live from `nexapulsestudio/Agentic-dashboard` via GitHub Releases.
