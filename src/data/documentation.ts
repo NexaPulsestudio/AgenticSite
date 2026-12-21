@@ -97,7 +97,7 @@ export const DOC_ARTICLES: DocArticle[] = [
       {
         heading: 'Connectivity and AI providers',
         paragraphs: [
-          'While Agentic runs locally on your Windows machine and operates directly on your local files, AI reasoning depends on the AI provider you configure. Cloud-based model providers require an active internet connection and valid provider credentials.',
+          'Agentic runs locally and accesses the project folder you select. Prompts and project context included in model requests are transmitted to the AI provider you configure. Cloud-based providers require an active internet connection and valid credentials; their own data-handling and retention terms apply.',
         ],
       },
     ],
@@ -588,7 +588,7 @@ export const DOC_ARTICLES: DocArticle[] = [
       {
         heading: 'Common installation checks',
         paragraphs: [
-          'If an installer fails to launch or extract, first verify the downloaded file size and SHA-256 checksum against the official GitHub Release entry. For Portable builds, extract the entire archive to a writable user folder before running the executable.',
+          'When a public package is available, verify its file size and any published SHA-256 checksum against the release entry on this website. For a Portable build, extract the complete archive to a writable user folder before running the executable.',
         ],
       },
     ],

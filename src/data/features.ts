@@ -88,7 +88,7 @@ export const LIFECYCLE_STAGES: LifecycleStage[] = [
       'Start with a clean folder or select an existing codebase on your Windows machine.',
     whatHappens: [
       'Agentic binds file and command tools to your chosen workspace root.',
-      'Project metadata and existing files remain on your local disk.',
+      'Your project workspace stays on your local disk; context included in model requests is sent to the AI provider you configure.',
     ],
     userControl: 'You choose the exact directory agents are allowed to inspect.',
   },

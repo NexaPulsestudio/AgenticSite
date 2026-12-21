@@ -23,7 +23,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'run-locally',
     question: 'Does Agentic run locally?',
     answer: [
-      'Yes. The Agentic Systems desktop application runs locally on your Windows machine and operates directly on your local project folders. Depending on the AI model provider you configure, model inference requests may be sent over HTTPS to that provider.',
+      'The desktop application runs locally and works with your local project folders. The prompt and selected project context included in model requests are transmitted over HTTPS to the AI provider you configure; that provider's own data-handling and retention terms apply.',
     ],
   },
   {
@@ -44,7 +44,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'ai-providers',
     question: 'How do AI providers work?',
     answer: [
-      'Agentic connects to the AI provider you configure in settings. You supply your own provider credentials or compatible endpoint, giving you control over which models power planning, code editing, and multimodal analysis.',
+      'You configure the provider, credentials, and compatible endpoint in settings. Agentic sends model requests and the selected context needed for those requests to that provider. Review the provider's privacy, data-use, and retention terms before submitting sensitive project material.',
     ],
   },
   {

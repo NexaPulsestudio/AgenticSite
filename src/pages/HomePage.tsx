@@ -51,7 +51,7 @@ export function HomePage() {
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
               <h2 className="text-2xl font-semibold tracking-tight text-[#f4f4f5] sm:text-3xl">
-                Designed for complete software engineering workflows
+                Designed to support core software development workflows
               </h2>
             </div>
             <a
