@@ -30,7 +30,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'supported-os',
     question: 'What operating systems are supported?',
     answer: [
-      'Agentic Systems officially targets 64-bit Windows 10 (version 1909 or later) and Windows 11. Releases are distributed in two Windows formats: a standard Windows Installer and a standalone Windows Portable package.',
+      'Agentic Systems currently targets 64-bit Windows 10 and Windows 11. The planned distribution formats are a standard Windows Installer and a standalone Windows Portable package, but no public desktop download has been published yet.',
     ],
   },
   {
@@ -51,7 +51,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'multimodal-support',
     question: 'Does Agentic support images, videos and audio?',
     answer: [
-      'Yes. Agentic supports multimodal perception across image inspection, video understanding (analyzing ordered frame sequences with timestamps), and audio processing so agents can examine screenshots, recordings, and spoken context.',
+      'Agentic supports image inspection, video analysis using ordered frames and timestamps, and audio inputs. Actual processing depends on the configured model provider; video frame extraction also requires FFmpeg on the Windows machine.',
     ],
   },
   {
@@ -72,7 +72,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'how-to-update',
     question: 'How do I update Agentic?',
     answer: [
-      'New versions are published on the official GitHub Releases page and listed on the Releases and Download pages of this website. Download the newer Installer to upgrade an existing installation, or replace the Portable folder with the updated Portable build.',
+      'No public desktop release has been published yet. When a verified release becomes available, this website will list its version, release notes, supported download files, and available checksums.',
     ],
   },
 ];

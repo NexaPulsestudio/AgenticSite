@@ -26,7 +26,7 @@ export function HomePage() {
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#f4f4f5] px-5 py-2.5 text-sm font-medium text-[#0d0d0e] whitespace-nowrap transition-colors duration-150 hover:bg-white"
                 >
                   <ArrowDownToLine size={16} aria-hidden="true" />
-                  <span>Download for Windows</span>
+                  <span>Check release availability</span>
                 </a>
                 <a
                   href={buildHashHref('docs')}

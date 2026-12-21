@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
-import { CommunityPage } from './pages/CommunityPage';
 import { DocsPage } from './pages/DocsPage';
 import { DownloadPage } from './pages/DownloadPage';
 import { FaqPage } from './pages/FaqPage';
@@ -49,8 +48,6 @@ export default function App() {
         return <ReleasesPage />;
       case 'faq':
         return <FaqPage />;
-      case 'community':
-        return <CommunityPage />;
       case 'home':
       default:
         return <HomePage />;
@@ -59,10 +56,6 @@ export default function App() {
 
   return (
     <div className="relative flex min-h-screen flex-col text-[#f4f4f5]">
-      <div
-        aria-hidden="true"
-        className="glossy-backdrop pointer-events-none fixed inset-0 z-0"
-      />
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#f4f4f5] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#0d0d0e]"

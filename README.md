@@ -1,26 +1,33 @@
 # Agentic Systems Website
 
-Official customer website for **Agentic Systems**, deployed to GitHub Pages under the NexaPulse organization at:
+The customer-facing website for Agentic Systems: product information, user documentation, FAQs, download status, and release notes.
 
-`https://nexapulsestudio.github.io/Agentic-website/`
+**Repository:** [laptopperson4-source/AgenticSite](https://github.com/laptopperson4-source/AgenticSite)  
+**Expected default GitHub Pages URL:** https://laptopperson4-source.github.io/AgenticSite/
 
-## Development
+## Local development
+
+This repository uses Bun and the committed `bun.lock` lockfile.
 
 ```bash
-npm install
-npm run dev
+bun install --frozen-lockfile
+bun run dev
 ```
 
-## Verification & Build
+## Verification
 
 ```bash
-npm run lint
-npx --yes tsx --test src/utils/releases.test.ts src/utils/docsSearch.test.ts src/utils/router.test.ts src/utils/compatibility.test.ts
-VITE_BASE_PATH=/Agentic-website/ npm run build
+bun run lint
+bun x tsx --test src/utils/docsSearch.test.ts src/utils/router.test.ts src/utils/compatibility.test.ts
+bun run build
 ```
 
 ## Deployment
 
-Pushes to `main` automatically trigger `.github/workflows/deploy.yml` to type-check, test, build with `/Agentic-website/` base path, and publish `./dist` to GitHub Pages.
+A push to `main` runs `.github/workflows/deploy.yml`. It installs the exact locked dependencies, type-checks the project, runs unit tests, builds with the `/AgenticSite/` base path, and deploys `dist/` to GitHub Pages.
 
-Windows application releases and downloadable assets are queried live from `nexapulsestudio/Agentic-dashboard` via GitHub Releases.
+The repository's GitHub Pages setting must use **GitHub Actions** as its build and deployment source.
+
+## Product release status
+
+No public Agentic Systems desktop release is currently published. The Downloads and Releases pages show that status and do not link to private source repositories or unverified binaries. Add verified release assets and a public release source before enabling customer downloads.

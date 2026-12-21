@@ -7,7 +7,7 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   const base =
     process.env.VITE_BASE_PATH ||
-    (process.env.GITHUB_ACTIONS === 'true' ? '/Agentic-website/' : '/');
+    (process.env.GITHUB_ACTIONS === 'true' ? '/AgenticSite/' : '/');
 
   return {
     base,

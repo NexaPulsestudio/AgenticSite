@@ -82,18 +82,16 @@ export const DOC_ARTICLES: DocArticle[] = [
     categoryId: 'getting-started',
     categoryTitle: 'Getting Started',
     summary:
-      'Hardware, operating system, storage, and connectivity requirements for running Agentic Systems on Windows.',
+      'Supported operating system, processor architecture, and connectivity information for Agentic Systems.',
     sections: [
       {
         heading: 'Supported Windows versions',
         paragraphs: [
-          'Agentic Systems is built for 64-bit Windows desktop environments. Both the guided Windows Installer and the standalone Windows Portable package target the same system baseline.',
+          'Agentic Systems currently targets 64-bit Windows desktop environments. The planned distribution formats are a Windows Installer and a Windows Portable package; neither is publicly available yet.',
         ],
         bullets: [
-          'Operating system: Windows 10 (64-bit, version 1909 or later) or Windows 11 (64-bit)',
+          'Operating system: Windows 10 (64-bit) or Windows 11 (64-bit)',
           'Processor: 64-bit multi-core CPU (x64)',
-          'Memory: 8 GB RAM minimum; 16 GB RAM recommended for larger multi-agent projects',
-          'Disk space: At least 2 GB free space for the application and workspace caches',
         ],
       },
       {
@@ -110,24 +108,25 @@ export const DOC_ARTICLES: DocArticle[] = [
     categoryId: 'getting-started',
     categoryTitle: 'Getting Started',
     summary:
-      'Choose between the Windows Installer and Windows Portable distribution formats and verify your download.',
+      'Check release availability and review installation guidance for verified Windows packages.',
     sections: [
       {
-        heading: 'Two Windows distribution formats',
+        heading: 'Public release availability',
         paragraphs: [
-          'Once a release is published on GitHub Releases, Agentic Systems provides two Windows formats so you can pick the option that matches your environment.',
+          'No public Windows installer or portable package has been published yet. The Downloads page will show the actual files, version information, and available checksums after a verified release is made public.',
         ],
         bullets: [
-          'Windows Installer (.exe / .msi): Guides you through installation, registers Start Menu shortcuts, configures application associations, and integrates cleanly with Windows Apps & Features for uninstalling.',
-          'Windows Portable (.zip / standalone): Extracts directly to a folder you choose and runs without modifying system-wide registry entries or requiring administrator installation.',
+          'Planned format: a guided Windows Installer.',
+          'Planned format: a standalone Windows Portable package.',
+          'Only use packages linked from the official Downloads page after they are published.'
         ],
       },
       {
         heading: 'No developer toolchain required to install',
         paragraphs: [
-          'End users do not need to clone source repositories, install Node.js, or run terminal build scripts to install Agentic Systems. Download the verified asset from the official Download page or GitHub Releases, verify its SHA-256 checksum if required by your security policy, and launch the application.',
+          'A published desktop package will be intended for end users; cloning the source repository or running development build scripts will not be part of the normal installation process.',
         ],
-        note: 'If a Windows release has not yet been published in the GitHub repository, the Download page displays the current release status rather than offering an unverified build.',
+        note: 'No public release is currently available. Do not install unofficial or unverified builds.',
       },
     ],
   },

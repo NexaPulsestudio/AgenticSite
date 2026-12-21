@@ -110,7 +110,7 @@ export const LIFECYCLE_STAGES: LifecycleStage[] = [
       'Reads project structure, dependency manifests, and configuration files.',
       'Identifies relevant modules, skills, and verification commands.',
     ],
-    userControl: 'No silent edits occur before project context is gathered.',
+    userControl: 'Agents inspect relevant project context before editing; you can review file changes and execution activity.',
   },
   {
     title: 'Agents plan and coordinate the work',
@@ -150,7 +150,7 @@ export const LIFECYCLE_STAGES: LifecycleStage[] = [
       'Inspect changed files, diffs, and test summaries inside your workspace.',
       'Follow up with refinements or commit changes using standard Git workflows.',
     ],
-    userControl: 'Final approval of every change always stays with you.',
+    userControl: 'You control configured permissions and can review changes; automatic execution depends on your settings.',
   },
 ];
 

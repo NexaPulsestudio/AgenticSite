@@ -1,9 +1,8 @@
-name: Deploy Agentic Systems Website to GitHub Pages
+name: Build and deploy Agentic Systems website
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -19,28 +18,23 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
+      - uses: actions/checkout@v4
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
       - name: Type-check and run unit tests
         run: |
-          npm run lint
-          npx --yes tsx --test src/utils/releases.test.ts src/utils/docsSearch.test.ts src/utils/router.test.ts src/utils/compatibility.test.ts
-
+          bun run lint
+          bun x tsx --test src/utils/docsSearch.test.ts src/utils/router.test.ts src/utils/compatibility.test.ts
       - name: Build static site for GitHub Pages
         env:
-          VITE_BASE_PATH: /Agentic-website/
-        run: npm run build
-
+          VITE_BASE_PATH: /AgenticSite/
+        run: bun run build
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

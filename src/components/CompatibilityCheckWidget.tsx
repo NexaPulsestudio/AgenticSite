@@ -107,8 +107,7 @@ export function CompatibilityCheckWidget() {
               System Compatibility Check
             </h2>
             <p className="mt-1 text-xs leading-relaxed text-[#a1a1aa]">
-              Inspects your active browser environment against Windows version
-              and 64-bit x64 architecture requirements.
+              Checks browser-reported Windows version and 64-bit x64 architecture. This is a preliminary check, not a full hardware or application compatibility test.
             </p>
           </div>
         </div>

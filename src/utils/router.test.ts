@@ -13,7 +13,7 @@ test('parseHashRoute resolves top-level and documentation article slugs', () => 
   assert.deepEqual(parseHashRoute('#/download'), { page: 'download' });
   assert.deepEqual(parseHashRoute('#/releases'), { page: 'releases' });
   assert.deepEqual(parseHashRoute('#/faq'), { page: 'faq' });
-  assert.deepEqual(parseHashRoute('#/community'), { page: 'community' });
+  assert.deepEqual(parseHashRoute('#/community'), { page: 'home' });
   assert.deepEqual(parseHashRoute('#/docs/video-understanding'), {
     page: 'docs',
     docSlug: 'video-understanding',

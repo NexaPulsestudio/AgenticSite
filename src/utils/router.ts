@@ -5,8 +5,7 @@ export type PageId =
   | 'docs'
   | 'download'
   | 'releases'
-  | 'faq'
-  | 'community';
+  | 'faq';
 
 export interface RouteState {
   page: PageId;
@@ -21,7 +20,6 @@ const ROUTE_TITLES: Record<PageId, string> = {
   download: 'Download for Windows — Agentic Systems',
   releases: 'Releases — Agentic Systems',
   faq: 'FAQ — Agentic Systems',
-  community: 'Community & Support — Agentic Systems',
 };
 
 export function parseHashRoute(hash: string): RouteState {
@@ -46,8 +44,6 @@ export function parseHashRoute(hash: string): RouteState {
       return { page: 'releases' };
     case 'faq':
       return { page: 'faq' };
-    case 'community':
-      return { page: 'community' };
     default:
       return { page: 'home' };
   }
