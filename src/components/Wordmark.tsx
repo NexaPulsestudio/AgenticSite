@@ -22,7 +22,7 @@ export function Wordmark({ size = 'md' }: WordmarkProps) {
         className={`wordmark-agentic uppercase text-[#f4f4f5] leading-none ${primarySize}`}
       >
         AGENTIC
-      </span>
+      </span>{' '}
       <span
         className={`font-display font-semibold tracking-[0.04em] text-[#b4b4bc] leading-none ${secondarySize}`}
       >

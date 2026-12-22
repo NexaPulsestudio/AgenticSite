@@ -139,9 +139,9 @@ export function ProductShowcase() {
       <div className="space-y-8 p-5 sm:p-8">
         <div>
           <p className="text-sm text-[#7c7c85]">Objective</p>
-          <h3 className="mt-2 max-w-3xl text-xl font-semibold leading-snug tracking-tight text-[#f4f4f5] sm:text-2xl">
+          <p className="mt-2 max-w-3xl text-xl font-semibold leading-snug tracking-tight text-[#f4f4f5] sm:text-2xl">
             {currentScenario.objective}
-          </h3>
+          </p>
         </div>
 
         <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/[0.08] sm:grid-cols-4">

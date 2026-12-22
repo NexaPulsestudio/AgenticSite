@@ -1,4 +1,5 @@
 import { DOC_ARTICLES } from '../data/documentation';
+import { ROUTE_SEO, docArticleTitle, errorTitle } from '../data/seo';
 
 export type PageId =
   | 'home'
@@ -31,16 +32,6 @@ const KNOWN_ERROR_CODES = new Set([
   413, 414, 415, 416, 417, 418, 421, 422, 423, 424, 425, 426, 428,
   429, 431, 451, 500, 501, 502, 503, 504, 505, 506, 507, 508, 510, 511,
 ]);
-
-const ROUTE_TITLES: Record<Exclude<PageId, 'error'>, string> = {
-  home: 'Agentic Systems — Autonomous Multi-Agent Software Development',
-  features: 'Features — Agentic Systems',
-  'how-it-works': 'How It Works — Agentic Systems',
-  docs: 'Documentation — Agentic Systems',
-  download: 'Download for Windows — Agentic Systems',
-  releases: 'Releases — Agentic Systems',
-  faq: 'Frequently Asked Questions — Agentic Systems',
-};
 
 export function parsePathRoute(
   pathname: string,
@@ -99,11 +90,11 @@ export function buildPathHref(page: PageId, subPath?: string): string {
 
 export function getRouteTitle(route: RouteState): string {
   if (route.page === 'error') {
-    return `${route.errorCode ?? 404} — Agentic Systems`;
+    return errorTitle(route.errorCode ?? 404);
   }
   if (route.page === 'docs' && route.docSlug) {
     const article = DOC_ARTICLES.find((item) => item.slug === route.docSlug);
-    if (article) return `${article.title} — Agentic Systems Documentation`;
+    if (article) return docArticleTitle(article.title);
   }
-  return ROUTE_TITLES[route.page];
+  return ROUTE_SEO[route.page].title;
 }
