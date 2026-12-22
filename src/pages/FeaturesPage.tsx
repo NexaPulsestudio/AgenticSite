@@ -1,45 +1,28 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { PageHeader } from '../components/PageHeader';
 import { FEATURE_DETAILS } from '../data/features';
 import { buildPathHref } from '../utils/router';
 
-export function FeaturesPage() {
-  const [selectedFeatureId, setSelectedFeatureId] = useState<string>(
-    FEATURE_DETAILS[0].id,
-  );
+const CONTAINER = 'mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12';
 
-  const selected =
-    FEATURE_DETAILS.find((f) => f.id === selectedFeatureId) ??
-    FEATURE_DETAILS[0];
+export function FeaturesPage() {
+  const [selectedFeatureId, setSelectedFeatureId] = useState<string>(FEATURE_DETAILS[0].id);
+  const selected = FEATURE_DETAILS.find((f) => f.id === selectedFeatureId) ?? FEATURE_DETAILS[0];
 
   return (
-    <div className="bg-transparent">
-      <section className="border-b border-white/[0.08]">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-          <h1 className="max-w-3xl text-3xl font-semibold tracking-tight text-[#f4f4f5] sm:text-4xl">
-            Capabilities built around real software execution
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#b4b4bc]">
-            Agentic Systems combines autonomous task planning, multi-agent
-            collaboration, workspace file and command execution, multimodal
-            perception, reusable skills, and live execution monitoring.
-          </p>
-        </div>
-      </section>
+    <div>
+      <PageHeader
+        title="Capabilities built around real software execution"
+        description="Agentic Systems combines autonomous task planning, multi-agent collaboration, workspace file and command execution, multimodal perception, reusable skills, and live execution monitoring."
+      />
 
-      {/* Interactive capability spotlight */}
-      <section className="border-b border-white/[0.08] bg-white/[0.02]">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <div className="grid gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <p className="mb-3 text-xs font-medium text-[#7c7c85]">
-                Select a capability area
-              </p>
-              <div
-                role="tablist"
-                aria-label="Feature categories"
-                className="flex flex-col gap-1.5"
-              >
+      {/* Spotlight: a typographic tab list beside a large detail panel */}
+      <section className="border-b border-white/[0.08]">
+        <div className={`${CONTAINER} py-16 lg:py-24`}>
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <div role="tablist" aria-label="Feature categories" className="flex flex-col">
                 {FEATURE_DETAILS.map((item) => {
                   const active = item.id === selected.id;
                   return (
@@ -49,61 +32,46 @@ export function FeaturesPage() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setSelectedFeatureId(item.id)}
-                      className={`flex items-center justify-between rounded-md border px-4 py-3 text-left text-sm font-medium transition-colors duration-150 ${
-                        active
-                          ? 'border-[#52525b] bg-[#1c1c1f] text-[#f4f4f5]'
-                          : 'border-[#252529] bg-[#141416] text-[#a1a1aa] hover:bg-[#18181b] hover:text-[#f4f4f5]'
+                      className={`border-t border-white/[0.08] py-5 text-left text-2xl font-semibold tracking-tight transition-colors duration-150 first:border-t-0 sm:text-3xl ${
+                        active ? 'text-[#f4f4f5]' : 'text-[#52525b] hover:text-[#a1a1aa]'
                       }`}
                     >
-                      <span>{item.title}</span>
+                      {item.title}
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            <div className="lg:col-span-8">
+            <div className="lg:col-span-7">
               <div
                 role="tabpanel"
-                className="flex h-full flex-col justify-between rounded-lg border border-[#252529] bg-[#141416] p-6 sm:p-8"
+                className="flex h-full flex-col justify-between gap-10 rounded-3xl border border-white/[0.08] bg-[#141416] p-6 sm:p-10"
               >
                 <div>
-                  <h2 className="text-2xl font-semibold text-[#f4f4f5]">
+                  <h2 className="text-3xl font-semibold tracking-tight text-[#f4f4f5] sm:text-4xl">
                     {selected.title}
                   </h2>
-                  <p className="mt-4 text-sm leading-relaxed text-[#b4b4bc] sm:text-base">
-                    {selected.description}
-                  </p>
+                  <p className="mt-5 text-lg leading-relaxed text-[#b4b4bc]">{selected.description}</p>
 
-                  <h3 className="mt-7 text-xs font-semibold tracking-wider text-[#a1a1aa]">
-                    Implemented Behaviour
-                  </h3>
-                  <ul className="mt-3 space-y-2.5 border-t border-[#252529] pt-4">
+                  <h3 className="mt-10 text-sm text-[#7c7c85]">Implemented behaviour</h3>
+                  <ul className="mt-4 divide-y divide-white/[0.08] border-y border-white/[0.08]">
                     {selected.capabilities.map((point) => (
-                      <li
-                        key={point}
-                        className="flex items-start gap-3 text-sm text-[#d4d4d8]"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#a1a1aa]"
-                        />
-                        <span>{point}</span>
+                      <li key={point} className="py-3.5 text-base text-[#d4d4d8]">
+                        {point}
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="mt-8 flex flex-col gap-3 border-t border-[#252529] pt-5 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-xs text-[#7c7c85]">
-                    Operational scope: {selected.boundaryNote}
-                  </p>
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="text-sm text-[#7c7c85]">Operational scope: {selected.boundaryNote}</p>
                   <a
                     href={buildPathHref('docs')}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#f4f4f5] whitespace-nowrap hover:underline"
+                    className="inline-flex items-center gap-2 whitespace-nowrap text-sm font-medium text-[#f4f4f5] transition-colors hover:text-white"
                   >
                     <span>Explore documentation</span>
-                    <ArrowRight size={13} aria-hidden="true" />
+                    <ArrowRight size={16} aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -112,27 +80,27 @@ export function FeaturesPage() {
         </div>
       </section>
 
-      {/* Complete 6-section specification grid */}
-      <section className="border-b border-white/[0.08] bg-transparent">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <h2 className="text-xl font-semibold text-[#f4f4f5] sm:text-2xl">
-            Complete Capability Reference
-          </h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
+      {/* Reference sheet */}
+      <section>
+        <div className={`${CONTAINER} py-16 lg:py-24`}>
+          <h2 className="display-md text-[#f4f4f5]">Complete capability reference</h2>
+          <div className="mt-12 divide-y divide-white/[0.08] border-y border-white/[0.08]">
             {FEATURE_DETAILS.map((item) => (
-              <article
-                key={item.id}
-                className="rounded-lg border border-[#252529] bg-[#141416] p-6"
-              >
-                <h3 className="text-lg font-semibold text-[#f4f4f5]">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#b4b4bc]">
-                  {item.description}
-                </p>
-                <ul className="mt-4 space-y-1.5 border-t border-[#252529] pt-4 text-xs text-[#a1a1aa]">
+              <article key={item.id} className="grid gap-6 py-10 lg:grid-cols-12 lg:gap-12">
+                <div className="lg:col-span-5">
+                  <h3 className="text-2xl font-semibold tracking-tight text-[#f4f4f5]">{item.title}</h3>
+                  <p className="mt-3 max-w-md text-base leading-relaxed text-[#a1a1aa]">
+                    {item.description}
+                  </p>
+                </div>
+                <ul className="grid gap-x-10 gap-y-3 text-[15px] text-[#d4d4d8] sm:grid-cols-2 lg:col-span-7">
                   {item.capabilities.map((cap) => (
-                    <li key={cap}>Â· {cap}</li>
+                    <li key={cap} className="flex gap-3">
+                      <span aria-hidden="true" className="select-none font-mono text-[#52525b]">
+                        +
+                      </span>
+                      <span>{cap}</span>
+                    </li>
                   ))}
                 </ul>
               </article>
@@ -143,4 +111,3 @@ export function FeaturesPage() {
     </div>
   );
 }
-

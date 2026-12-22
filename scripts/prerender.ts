@@ -1,4 +1,4 @@
-﻿import fs from 'node:fs/promises';
+import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
@@ -6,9 +6,36 @@ import { createServer } from 'vite';
 
 const ROOT = process.cwd();
 const DIST = path.join(ROOT, 'dist');
-const ORIGIN = 'https://nexapulsestudio.github.io';
+// Set SITE_ORIGIN (for example https://example.com) if the site is served from another host.
+const ORIGIN = (process.env.SITE_ORIGIN || 'https://nexapulsestudio.github.io').replace(/\/+$/, '');
+const TEMPLATE_SITE_URL = 'https://nexapulsestudio.github.io/AgenticSite/';
+const ORG_NAME = 'NexaPulse';
 const BASE_PATH = process.env.VITE_BASE_PATH || '/';
 const NORMALIZED_BASE = BASE_PATH.endsWith('/') ? BASE_PATH : `${BASE_PATH}/`;
+const SITE_URL = `${ORIGIN}${NORMALIZED_BASE}`;
+const IMAGE_URL = `${SITE_URL}og-image.png`;
+const LOGO_URL = `${SITE_URL}apple-touch-icon.png`;
+
+type JsonLd = Record<string, unknown>;
+
+function jsonLdScript(data: JsonLd): string {
+  // Escape "<" so the JSON can never close the script element early.
+  const json = JSON.stringify(data).replace(/</g, '\\u003c');
+  return `<script type="application/ld+json">${json}</script>`;
+}
+
+function breadcrumbList(trail: Array<{ name: string; url: string }>): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
 
 const vite = await createServer({
   configFile: path.join(ROOT, 'vite.config.ts'),
@@ -32,9 +59,16 @@ function replaceMeta(html: string, expression: RegExp, replacement: string): str
 
 function applyMetadata(
   template: string,
-  metadata: { title: string; description: string; canonical: string; noIndex?: boolean },
+  metadata: {
+    title: string;
+    description: string;
+    canonical: string;
+    noIndex?: boolean;
+    ogType?: 'website' | 'article';
+    jsonLd?: JsonLd[];
+  },
 ): string {
-  let html = template.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(metadata.title)}</title>`);
+  let html = template.replaceAll(TEMPLATE_SITE_URL, SITE_URL).replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(metadata.title)}</title>`);
   html = replaceMeta(
     html,
     /<meta\s+name="description"[\s\S]*?>/i,
@@ -75,12 +109,33 @@ function applyMetadata(
     `<meta name="twitter:description" content="${escapeHtml(metadata.description)}" />`,
   );
 
+  html = replaceMeta(
+    html,
+    /<meta\s+property="og:image"\s+content=[\s\S]*?>/i,
+    `<meta property="og:image" content="${IMAGE_URL}" />`,
+  );
+  html = replaceMeta(
+    html,
+    /<meta\s+name="twitter:image"\s+content=[\s\S]*?>/i,
+    `<meta name="twitter:image" content="${IMAGE_URL}" />`,
+  );
+  html = replaceMeta(
+    html,
+    /<meta\s+property="og:type"[\s\S]*?>/i,
+    `<meta property="og:type" content="${metadata.ogType ?? 'website'}" />`,
+  );
+
   if (metadata.noIndex) {
     html = replaceMeta(
       html,
       /<meta\s+name="robots"[\s\S]*?>/i,
       '<meta name="robots" content="noindex, nofollow" />',
     );
+  }
+
+  if (metadata.jsonLd?.length) {
+    const scripts = metadata.jsonLd.map((block) => `    ${jsonLdScript(block)}`).join('\n');
+    html = html.replace('</head>', `${scripts}\n  </head>`);
   }
   return html;
 }
@@ -93,64 +148,96 @@ function routeUrl(relativePath: string): string {
 async function main() {
   const { default: App } = await vite.ssrLoadModule('/src/App.tsx');
   const { DOC_ARTICLES } = await vite.ssrLoadModule('/src/data/documentation.ts');
-  const { FAQ_ITEMS } = await vite.ssrLoadModule('/src/data/faq.ts');
+  const { ROUTE_SEO, docArticleTitle, errorTitle } = await vite.ssrLoadModule('/src/data/seo.ts');
+
+  const organization: JsonLd = {
+    '@type': 'Organization',
+    '@id': `${SITE_URL}#organization`,
+    name: ORG_NAME,
+    logo: LOGO_URL,
+  };
 
   const routes: Array<{
     path: string;
     route: { page: string; docSlug?: string; errorCode?: number };
     title: string;
     description: string;
-  }> = [
-    {
-      path: '',
-      route: { page: 'home' },
-      title: 'Agentic Systems — Autonomous Multi-Agent Software Development',
-      description: 'Agentic Systems is a Windows desktop workspace for coordinating autonomous AI agents across software planning, coding, testing, debugging, and review.',
-    },
-    {
-      path: 'features',
-      route: { page: 'features' },
-      title: 'Features — Agentic Systems',
-      description: 'Explore Agentic Systems capabilities: coordinated AI agents, local project tools, execution monitoring, multimodal perception, reusable skills, and permissions.',
-    },
-    {
-      path: 'how-it-works',
-      route: { page: 'how-it-works' },
-      title: 'How Agentic Systems Works — Agentic Systems',
-      description: 'See how Agentic Systems takes a software development objective through planning, coordinated execution, testing, debugging, and review.',
-    },
-    {
-      path: 'download',
-      route: { page: 'download' },
-      title: 'Download Agentic Systems for Windows — Release Status',
-      description: 'Check the public Windows release status for Agentic Systems. No verified installer or portable package has been published yet.',
-    },
-    {
-      path: 'releases',
-      route: { page: 'releases' },
-      title: 'Releases and Version History — Agentic Systems',
-      description: 'Check official Agentic Systems release availability, version history, release notes, and verified Windows download assets.',
-    },
-    {
-      path: 'faq',
-      route: { page: 'faq' },
-      title: 'Frequently Asked Questions — Agentic Systems',
-      description: 'Answers about Agentic Systems, Windows support, autonomous agents, local project files, AI providers, multimodal inputs, and permissions.',
-    },
-    {
-      path: 'docs',
-      route: { page: 'docs' },
-      title: 'Agentic Systems Documentation',
-      description: 'Read the Agentic Systems user documentation, including setup, projects, agents, tools, permissions, multimodal capabilities, skills, and troubleshooting.',
-    },
+    ogType?: 'website' | 'article';
+    jsonLd: JsonLd[];
+  }> = [];
+
+  const corePages: Array<{ id: string; path: string }> = [
+    { id: 'home', path: '' },
+    { id: 'features', path: 'features' },
+    { id: 'how-it-works', path: 'how-it-works' },
+    { id: 'download', path: 'download' },
+    { id: 'releases', path: 'releases' },
+    { id: 'faq', path: 'faq' },
+    { id: 'docs', path: 'docs' },
   ];
 
+  for (const page of corePages) {
+    const seo = ROUTE_SEO[page.id];
+    const url = `${ORIGIN}${routeUrl(page.path)}`;
+    const jsonLd: JsonLd[] =
+      page.id === 'home'
+        ? [
+            {
+              '@context': 'https://schema.org',
+              '@graph': [
+                {
+                  '@type': 'WebSite',
+                  '@id': `${SITE_URL}#website`,
+                  url: SITE_URL,
+                  name: 'Agentic Systems',
+                  inLanguage: 'en',
+                  publisher: { '@id': `${SITE_URL}#organization` },
+                },
+                organization,
+              ],
+            },
+          ]
+        : [
+            breadcrumbList([
+              { name: ROUTE_SEO.home.breadcrumb, url: SITE_URL },
+              { name: seo.breadcrumb, url },
+            ]),
+          ];
+    routes.push({
+      path: page.path,
+      route: { page: page.id },
+      title: seo.title,
+      description: seo.description,
+      jsonLd,
+    });
+  }
+
   for (const article of DOC_ARTICLES) {
+    const url = `${ORIGIN}${routeUrl(`docs/${article.slug}`)}`;
+    const title = docArticleTitle(article.title);
     routes.push({
       path: `docs/${article.slug}`,
       route: { page: 'docs', docSlug: article.slug },
-      title: `${article.title} — Agentic Systems Documentation`,
+      title,
       description: article.summary,
+      ogType: 'article',
+      jsonLd: [
+        breadcrumbList([
+          { name: ROUTE_SEO.home.breadcrumb, url: SITE_URL },
+          { name: ROUTE_SEO.docs.breadcrumb, url: `${ORIGIN}${routeUrl('docs')}` },
+          { name: article.title, url },
+        ]),
+        {
+          '@context': 'https://schema.org',
+          '@type': 'TechArticle',
+          headline: article.title,
+          description: article.summary,
+          mainEntityOfPage: url,
+          image: IMAGE_URL,
+          inLanguage: 'en',
+          publisher: { '@id': `${SITE_URL}#organization`, '@type': 'Organization', name: ORG_NAME, logo: LOGO_URL },
+        },
+      ],
     });
   }
 
@@ -165,6 +252,8 @@ async function main() {
       title: item.title,
       description: item.description,
       canonical: `${ORIGIN}${routePath}`,
+      ogType: item.ogType,
+      jsonLd: item.jsonLd,
     });
 
     const outputPath = item.path
@@ -187,7 +276,7 @@ async function main() {
     const markup = renderToString(createElement(App, { initialRoute: route }));
     let html = template.replace('<div id="root"></div>', `<div id="root">${markup}</div>`);
     html = applyMetadata(html, {
-      title: `${code} Error — Agentic Systems`,
+      title: errorTitle(code),
       description: `Error ${code} information for Agentic Systems.`,
       canonical: `${ORIGIN}${routeUrl(`errors/${code}`)}`,
       noIndex: true,

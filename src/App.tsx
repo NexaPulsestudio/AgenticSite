@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { DocsPage } from './pages/DocsPage';
@@ -72,7 +72,7 @@ export default function App({ initialRoute }: AppProps) {
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col text-[#f4f4f5]">
+    <div className="site-grid relative flex min-h-screen flex-col text-[#f4f4f5]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#f4f4f5] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#0d0d0e]"

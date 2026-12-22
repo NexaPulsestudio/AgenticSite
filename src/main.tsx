@@ -1,4 +1,4 @@
-﻿import { createRoot, hydrateRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App.tsx';
 import { parsePathRoute } from './utils/router';
 import './index.css';

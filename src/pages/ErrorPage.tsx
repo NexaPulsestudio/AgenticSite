@@ -1,4 +1,4 @@
-﻿import { buildPathHref } from '../utils/router';
+import { buildPathHref } from '../utils/router';
 
 const ERROR_CONTENT: Record<number, { title: string; description: string; detail: string }> = {
   400: { title: 'Bad Request', description: 'The request could not be understood.', detail: 'Check the address or request and try again.' },

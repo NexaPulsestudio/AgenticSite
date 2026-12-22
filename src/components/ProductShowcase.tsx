@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Layers } from 'lucide-react';
 
 type IllustrativeScenario = 'plan' | 'execution' | 'multimodal';
 
@@ -108,99 +107,78 @@ export function ProductShowcase() {
   const currentScenario = SCENARIOS[scenario];
 
   return (
-    <div className="rounded-lg border border-[#252529] bg-[#141416] p-3 sm:p-4">
-      <div className="mb-3 flex flex-col gap-2.5 border-b border-[#252529] pb-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="inline-flex items-center gap-2 text-xs font-medium text-[#f4f4f5]">
-          <Layers size={14} aria-hidden="true" className="text-[#a1a1aa]" />
-          <span>Workspace Interface Mockup</span>
+    <div className="overflow-hidden rounded-3xl border border-white/[0.1] bg-[#141416] shadow-[0_40px_100px_-40px_rgba(0,0,0,0.95)]">
+      {/* Window bar: scenario tabs left, honesty note right */}
+      <div className="flex flex-col gap-4 border-b border-white/[0.08] px-5 pt-4 sm:flex-row sm:items-end sm:justify-between sm:px-8">
+        <div role="tablist" aria-label="Illustrative scenarios" className="-mb-px flex flex-wrap gap-x-6 gap-y-1">
+          {(Object.keys(SCENARIOS) as IllustrativeScenario[]).map((key) => {
+            const active = scenario === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setScenario(key)}
+                className={`whitespace-nowrap border-b-2 pb-3 pt-1 text-sm font-medium transition-colors duration-150 ${
+                  active
+                    ? 'border-[#f4f4f5] text-[#f4f4f5]'
+                    : 'border-transparent text-[#7c7c85] hover:text-[#d4d4d8]'
+                }`}
+              >
+                {SCENARIOS[key].label}
+              </button>
+            );
+          })}
         </div>
-
-        <p className="text-xs text-[#7c7c85]">
-          Illustrative interface mockup — not an actual product screenshot
+        <p className="pb-3 text-xs text-[#7c7c85]">
+          Illustrative interface mockup, not an actual product screenshot
         </p>
       </div>
 
-      <div className="rounded border border-[#252529] bg-[#0d0d0e] p-4 sm:p-5">
-        <div className="mb-4 flex flex-col gap-3 border-b border-[#252529] pb-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-medium text-[#7c7c85]">
-              Illustrative Scenario
-            </span>
-            <div className="flex flex-wrap gap-1.5">
-              {(Object.keys(SCENARIOS) as IllustrativeScenario[]).map((key) => (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => setScenario(key)}
-                  className={`rounded border px-2.5 py-1 text-xs font-medium whitespace-nowrap transition-colors duration-150 ${
-                    scenario === key
-                      ? 'border-[#52525b] bg-[#212125] text-[#f4f4f5]'
-                      : 'border-[#252529] bg-[#141416] text-[#a1a1aa] hover:text-[#f4f4f5]'
-                  }`}
-                >
-                  {SCENARIOS[key].label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <h3 className="text-sm font-semibold text-[#f4f4f5]">
-            Objective: {currentScenario.objective}
-          </h3>
+      <div className="space-y-8 p-5 sm:p-8">
+        <div>
+          <p className="text-sm text-[#7c7c85]">Objective</p>
+          <p className="mt-2 max-w-3xl text-xl font-semibold leading-snug tracking-tight text-[#f4f4f5] sm:text-2xl">
+            {currentScenario.objective}
+          </p>
         </div>
 
-        {/* Illustrative Overview Strip */}
-        <div className="mb-4 grid grid-cols-2 divide-y divide-[#252529] rounded border border-[#252529] bg-[#141416] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/[0.08] sm:grid-cols-4">
           {currentScenario.metrics.map((metric) => (
-            <div key={metric.label} className="p-3">
-              <p className="text-[11px] text-[#7c7c85]">{metric.label}</p>
-              <p className="mt-1 font-mono text-lg font-semibold text-[#f4f4f5] tabular-nums">
+            <div key={metric.label} className="bg-[#0d0d0e] p-5">
+              <p className="text-sm text-[#7c7c85]">{metric.label}</p>
+              <p className="mt-4 font-mono text-4xl font-medium tracking-tighter text-[#f4f4f5] tabular-nums sm:text-5xl">
                 {metric.value}
               </p>
-              <p className="text-[11px] text-[#7c7c85]">{metric.sub}</p>
+              <p className="mt-2 text-sm text-[#7c7c85]">{metric.sub}</p>
             </div>
           ))}
         </div>
 
-        <div className="grid gap-4 lg:grid-cols-12">
-          <div className="space-y-2 lg:col-span-6">
-            <p className="text-xs font-medium text-[#a1a1aa]">
-              Coordinated Agents
-            </p>
-            <div className="divide-y divide-[#252529] rounded border border-[#252529] bg-[#141416]">
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <p className="mb-3 text-sm text-[#a1a1aa]">Coordinated agents</p>
+            <div className="divide-y divide-white/[0.08] rounded-2xl border border-white/[0.08] bg-[#0d0d0e]">
               {currentScenario.agents.map((agent) => (
-                <div
-                  key={agent.role}
-                  className="flex items-start justify-between gap-4 p-3"
-                >
-                  <div>
-                    <p className="text-xs font-semibold text-[#f4f4f5]">
-                      {agent.role}
-                    </p>
-                    <p className="mt-0.5 text-xs text-[#a1a1aa]">
-                      {agent.detail}
-                    </p>
+                <div key={agent.role} className="flex items-start justify-between gap-4 p-4">
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-[#f4f4f5]">{agent.role}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-[#a1a1aa]">{agent.detail}</p>
                   </div>
-                  <span className="shrink-0 font-mono text-[11px] text-[#b4b4bc]">
-                    {agent.state}
-                  </span>
+                  <span className="shrink-0 font-mono text-xs text-[#b4b4bc]">{agent.state}</span>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="space-y-2 lg:col-span-6">
-            <p className="text-xs font-medium text-[#a1a1aa]">
-              Execution Activity Log
-            </p>
-            <div className="rounded border border-[#252529] bg-[#141416] p-3 font-mono text-xs leading-relaxed text-[#b4b4bc]">
-              <ul className="space-y-2.5">
+          <div className="lg:col-span-6">
+            <p className="mb-3 text-sm text-[#a1a1aa]">Execution activity log</p>
+            <div className="h-[calc(100%-1.75rem)] rounded-2xl border border-white/[0.08] bg-[#0d0d0e] p-4 font-mono text-[13px] leading-relaxed text-[#b4b4bc]">
+              <ul className="space-y-3">
                 {currentScenario.logLines.map((line) => (
-                  <li key={line} className="flex items-start gap-2.5">
-                    <span
-                      aria-hidden="true"
-                      className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#7c7c85]"
-                    />
+                  <li key={line} className="flex items-start gap-3">
+                    <span aria-hidden="true" className="select-none text-[#52525b]">&gt;</span>
                     <span>{line}</span>
                   </li>
                 ))}
