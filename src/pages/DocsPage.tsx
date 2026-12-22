@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -51,15 +51,14 @@ export function DocsPage({ docSlug }: DocsPageProps) {
   return (
     <div className="bg-transparent">
       {/* Documentation Search & Mobile Bar */}
-      <div className="border-b border-white/[0.08] bg-white/[0.02]">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+      <div className="border-b border-white/[0.08]">
+        <div className="mx-auto flex max-w-[1400px] flex-col gap-8 px-5 pb-12 pt-16 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:px-12 lg:pb-16 lg:pt-24">
           <div>
-            <h1 className="text-xl font-semibold text-[#f4f4f5] sm:text-2xl">
-              Agentic Systems User Documentation
-            </h1>
+            <h1 className="display-lg text-[#f4f4f5]">User documentation</h1>
+            <p className="mt-4 text-lg text-[#a1a1aa]">Agentic Systems guides, references and troubleshooting.</p>
           </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center lg:w-[420px]">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center lg:w-[460px]">
             <div className="relative flex-1">
               <label htmlFor="docs-search-input" className="sr-only">
                 Search documentation
@@ -67,7 +66,7 @@ export function DocsPage({ docSlug }: DocsPageProps) {
               <Search
                 size={15}
                 aria-hidden="true"
-                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7c7c85]"
+                className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#7c7c85]"
               />
               <input
                 id="docs-search-input"
@@ -75,7 +74,7 @@ export function DocsPage({ docSlug }: DocsPageProps) {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search topics, tools, or errors..."
-                className="min-h-[42px] w-full rounded-md border border-[#323238] bg-[#141416] pl-10 pr-9 text-sm text-[#f4f4f5] placeholder:text-[#7c7c85] focus:border-[#71717a] focus:outline-none"
+                className="min-h-[52px] w-full rounded-xl border border-[#323238] bg-[#141416] pl-11 pr-10 text-base text-[#f4f4f5] placeholder:text-[#7c7c85] focus:border-[#71717a] focus:outline-none"
               />
               {searchQuery && (
                 <button
@@ -93,7 +92,7 @@ export function DocsPage({ docSlug }: DocsPageProps) {
               type="button"
               onClick={() => setMobileNavOpen((prev) => !prev)}
               aria-expanded={mobileNavOpen}
-              className="inline-flex min-h-[42px] items-center justify-between gap-2 rounded-md border border-[#323238] bg-[#141416] px-3.5 text-sm font-medium text-[#f4f4f5] lg:hidden"
+              className="inline-flex min-h-[52px] items-center justify-between gap-2 rounded-xl border border-[#323238] bg-[#141416] px-4 text-sm font-medium text-[#f4f4f5] lg:hidden"
             >
               <span>Browse Topics</span>
               {mobileNavOpen ? (
@@ -107,8 +106,8 @@ export function DocsPage({ docSlug }: DocsPageProps) {
       </div>
 
       {/* Main Documentation Workspace */}
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-        <div className="grid gap-10 lg:grid-cols-12">
+      <div className="mx-auto max-w-[1400px] px-5 py-10 sm:px-8 lg:px-12 lg:py-16">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Sidebar */}
           <aside
             aria-label="Documentation topics"
@@ -116,17 +115,17 @@ export function DocsPage({ docSlug }: DocsPageProps) {
               mobileNavOpen ? 'block' : 'hidden'
             } lg:block lg:col-span-4 xl:col-span-3`}
           >
-            <nav className="space-y-6 rounded-lg border border-[#252529] bg-[#141416] p-5 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7.5rem)] lg:overflow-y-auto">
+            <nav className="space-y-8 lg:sticky lg:top-28 lg:max-h-[calc(100vh-8.5rem)] lg:overflow-y-auto lg:pr-4">
               {DOC_CATEGORIES.map((category) => {
                 const items = orderedArticles.filter(
                   (a) => a.categoryId === category.id,
                 );
                 return (
                   <div key={category.id}>
-                    <h2 className="text-xs font-semibold tracking-wider text-[#f4f4f5]">
+                    <h2 className="text-sm font-semibold text-[#f4f4f5]">
                       {category.title}
                     </h2>
-                    <ul className="mt-2 space-y-1">
+                    <ul className="mt-3">
                       {items.map((item) => {
                         const isCurrent = item.slug === activeArticle.slug;
                         return (
@@ -135,10 +134,10 @@ export function DocsPage({ docSlug }: DocsPageProps) {
                               href={buildPathHref('docs', item.slug)}
                               onClick={() => setMobileNavOpen(false)}
                               aria-current={isCurrent ? 'page' : undefined}
-                              className={`block rounded px-2.5 py-1.5 text-sm transition-colors duration-150 ${
+                              className={`block border-l py-1.5 pl-4 text-sm transition-colors duration-150 ${
                                 isCurrent
-                                  ? 'bg-[#212125] font-medium text-[#f4f4f5]'
-                                  : 'text-[#a1a1aa] hover:bg-[#1a1a1d] hover:text-[#f4f4f5]'
+                                  ? 'border-[#f4f4f5] font-medium text-[#f4f4f5]'
+                                  : 'border-[#252529] text-[#7c7c85] hover:border-[#52525b] hover:text-[#f4f4f5]'
                               }`}
                             >
                               {item.title}
@@ -178,7 +177,7 @@ export function DocsPage({ docSlug }: DocsPageProps) {
                 </div>
 
                 {searchResults.length === 0 ? (
-                  <div className="rounded-lg border border-[#252529] bg-[#141416] p-8 text-center">
+                  <div className="rounded-2xl border border-[#252529] bg-[#141416] p-10 text-center">
                     <h2 className="text-base font-semibold text-[#f4f4f5]">
                       No matching documentation topics found
                     </h2>
@@ -197,11 +196,11 @@ export function DocsPage({ docSlug }: DocsPageProps) {
                         <a
                           href={buildPathHref('docs', article.slug)}
                           onClick={() => setSearchQuery('')}
-                          className="block rounded-lg border border-[#252529] bg-[#141416] p-5 transition-colors duration-150 hover:border-[#3f3f46] hover:bg-[#18181b]"
+                          className="block rounded-2xl border border-[#252529] bg-[#141416] p-6 transition-colors duration-150 hover:border-[#3f3f46] hover:bg-[#18181b]"
                         >
                           <div className="flex flex-wrap items-center gap-2 text-xs text-[#7c7c85]">
                             <span>{article.categoryTitle}</span>
-                            <span aria-hidden="true">Â·</span>
+                            <span aria-hidden="true">·</span>
                             <span>Matched in {matchSource}</span>
                           </div>
                           <h3 className="mt-1.5 text-base font-semibold text-[#f4f4f5]">
@@ -218,36 +217,36 @@ export function DocsPage({ docSlug }: DocsPageProps) {
               </section>
             ) : (
               <article className="max-w-3xl">
-                <header className="border-b border-[#252529] pb-6">
+                <header className="border-b border-[#252529] pb-8">
                   <div className="flex items-center gap-2 text-xs text-[#7c7c85]">
                     <span>Documentation</span>
                     <span aria-hidden="true">/</span>
                     <span>{activeArticle.categoryTitle}</span>
                   </div>
-                  <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#f4f4f5]">
+                  <h2 className="display-md mt-4 text-[#f4f4f5]">
                     {activeArticle.title}
                   </h2>
-                  <p className="mt-3 text-base leading-relaxed text-[#b4b4bc]">
+                  <p className="mt-5 text-lg leading-relaxed text-[#b4b4bc]">
                     {activeArticle.summary}
                   </p>
                 </header>
 
-                <div className="mt-8 space-y-8">
+                <div className="mt-10 space-y-12">
                   {activeArticle.sections.map((section) => (
                     <section key={section.heading} className="space-y-3.5">
-                      <h3 className="text-lg font-semibold text-[#f4f4f5]">
+                      <h3 className="text-2xl font-semibold tracking-tight text-[#f4f4f5]">
                         {section.heading}
                       </h3>
                       {section.paragraphs.map((paragraph) => (
                         <p
                           key={paragraph}
-                          className="text-[15px] leading-[1.7] text-[#d4d4d8]"
+                          className="text-base leading-[1.75] text-[#d4d4d8]"
                         >
                           {paragraph}
                         </p>
                       ))}
                       {section.bullets && section.bullets.length > 0 && (
-                        <ul className="space-y-2 rounded-lg border border-[#252529] bg-[#141416] p-5">
+                        <ul className="space-y-3 rounded-2xl border border-[#252529] bg-[#141416] p-6">
                           {section.bullets.map((bullet) => (
                             <li
                               key={bullet}
@@ -263,7 +262,7 @@ export function DocsPage({ docSlug }: DocsPageProps) {
                         </ul>
                       )}
                       {section.note && (
-                        <div className="rounded-lg border border-[#323238] bg-[#141416] p-4 text-sm leading-relaxed text-[#b4b4bc]">
+                        <div className="rounded-2xl border border-[#323238] bg-[#141416] p-5 text-sm leading-relaxed text-[#b4b4bc]">
                           <span className="font-semibold text-[#f4f4f5]">
                             Note:{' '}
                           </span>
@@ -283,7 +282,7 @@ export function DocsPage({ docSlug }: DocsPageProps) {
                     {previous && (
                       <a
                         href={buildPathHref('docs', previous.slug)}
-                        className="flex h-full flex-col justify-between rounded-lg border border-[#252529] bg-[#141416] p-4 transition-colors duration-150 hover:border-[#3f3f46] hover:bg-[#18181b]"
+                        className="flex h-full flex-col justify-between rounded-2xl border border-[#252529] bg-[#141416] p-5 transition-colors duration-150 hover:border-[#3f3f46] hover:bg-[#18181b]"
                       >
                         <span className="inline-flex items-center gap-1.5 text-xs text-[#7c7c85]">
                           <ArrowLeft size={13} aria-hidden="true" />
@@ -299,7 +298,7 @@ export function DocsPage({ docSlug }: DocsPageProps) {
                     {next && (
                       <a
                         href={buildPathHref('docs', next.slug)}
-                        className="flex h-full flex-col items-end justify-between rounded-lg border border-[#252529] bg-[#141416] p-4 text-right transition-colors duration-150 hover:border-[#3f3f46] hover:bg-[#18181b]"
+                        className="flex h-full flex-col items-end justify-between rounded-2xl border border-[#252529] bg-[#141416] p-5 text-right transition-colors duration-150 hover:border-[#3f3f46] hover:bg-[#18181b]"
                       >
                         <span className="inline-flex items-center gap-1.5 text-xs text-[#7c7c85]">
                           <span>Next</span>

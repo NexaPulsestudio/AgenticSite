@@ -1,4 +1,4 @@
-﻿import { DOC_ARTICLES } from '../data/documentation';
+import { DOC_ARTICLES } from '../data/documentation';
 
 export type PageId =
   | 'home'

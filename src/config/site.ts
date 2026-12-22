@@ -1,4 +1,4 @@
-﻿export const SITE_CONFIG = {
+export const SITE_CONFIG = {
   productName: 'Agentic Systems',
   wordmarkPrimary: 'AGENTIC',
   wordmarkSecondary: 'Systems',

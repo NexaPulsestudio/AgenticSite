@@ -1,4 +1,4 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 
 @theme {
   --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -13,6 +13,13 @@
   --color-ink-primary: #f4f4f5;
   --color-ink-secondary: #b4b4bc;
   --color-ink-muted: #7c7c85;
+
+  /* Shape: large, soft corners everywhere */
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
 }
 
 @layer base {
@@ -50,6 +57,57 @@
   letter-spacing: 0.08em;
 }
 .tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* Blueprint grid behind the whole site, fading toward the bottom of each screen */
+.site-grid {
+  position: relative;
+  isolation: isolate;
+}
+.site-grid::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 0%, transparent 75%);
+}
+
+/* Display type: DM Sans, set large and tight */
+.display-xl {
+  font-size: clamp(2.9rem, 7.4vw, 7rem);
+  line-height: 0.96;
+  letter-spacing: -0.05em;
+  font-weight: 600;
+}
+.display-lg {
+  font-size: clamp(2.5rem, 5.6vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+}
+.display-md {
+  font-size: clamp(2rem, 3.8vw, 3.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+
+/* Giant footer wordmark in the 14-segment display face */
+.footer-wordmark {
+  font-family: "DSEG14-Classic", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-size: clamp(2.6rem, 14.6vw, 15rem);
+  line-height: 1;
+  white-space: nowrap;
+  color: rgb(255 255 255 / 0.05);
+  user-select: none;
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

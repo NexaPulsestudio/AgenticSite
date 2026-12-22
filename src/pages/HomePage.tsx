@@ -1,252 +1,289 @@
-﻿import { ArrowRight, ArrowDownToLine, BookOpen, ChevronRight } from 'lucide-react';
+import {
+  ArrowDownToLine,
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  Bot,
+  FilePen,
+  FlaskConical,
+  ListChecks,
+  Puzzle,
+  ScanEye,
+  Terminal,
+  Users,
+} from 'lucide-react';
+import type { ComponentType } from 'react';
 import { ProductShowcase } from '../components/ProductShowcase';
+import { SITE_CONFIG } from '../config/site';
 import { HOMEPAGE_CAPABILITIES, HOMEPAGE_WORKFLOW } from '../data/features';
 import { buildPathHref } from '../utils/router';
+
+const CAPABILITY_ICONS: Array<ComponentType<{ size?: number; className?: string }>> = [
+  Bot,
+  Users,
+  ListChecks,
+  FilePen,
+  Terminal,
+  FlaskConical,
+  ScanEye,
+  Puzzle,
+];
+
+/** Bento placement: first card is the feature tile, the last one runs wide. */
+function capabilitySpan(index: number, total: number): string {
+  if (index === 0) return 'lg:col-span-2 lg:row-span-2';
+  if (index === total - 1) return 'lg:col-span-2';
+  return '';
+}
+
+const CONTAINER = 'mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12';
 
 export function HomePage() {
   return (
     <div>
       {/* Hero */}
-      <section className="border-b border-white/[0.08] bg-transparent">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-5">
-              <h1 className="text-[clamp(2rem,3.4vw,3.15rem)] font-semibold leading-[1.08] tracking-tight text-[#f4f4f5]">
-                Build software with an autonomous team of AI agents.
-              </h1>
-              <p className="mt-5 text-base leading-relaxed text-[#b4b4bc]">
-                Agentic Systems brings together autonomous agents, development
-                tools and a shared execution environment to plan, build, test,
-                debug and review software projects.
-              </p>
+      <section className="border-b border-white/[0.08]">
+        <div className={`${CONTAINER} pb-20 pt-20 sm:pt-24 lg:pb-28 lg:pt-32`}>
+          <h1 className="display-xl max-w-6xl text-[#f4f4f5]">
+            Build software with an autonomous team of AI agents.
+          </h1>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3.5">
+          <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-5">
+              <p className="text-lg leading-relaxed text-[#b4b4bc] sm:text-xl">
+                Agentic Systems brings together autonomous agents, development tools and a shared
+                execution environment to plan, build, test, debug and review software projects.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
                   href={buildPathHref('download')}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#f4f4f5] px-5 py-2.5 text-sm font-medium text-[#0d0d0e] whitespace-nowrap transition-colors duration-150 hover:bg-white"
+                  className="inline-flex min-h-[52px] items-center gap-2.5 whitespace-nowrap rounded-xl bg-[#f4f4f5] px-6 py-3 text-base font-medium text-[#0d0d0e] transition-colors duration-150 hover:bg-white"
                 >
-                  <ArrowDownToLine size={16} aria-hidden="true" />
+                  <ArrowDownToLine size={18} aria-hidden="true" />
                   <span>Check release availability</span>
                 </a>
                 <a
                   href={buildPathHref('docs')}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-[#36363c] bg-[#141416] px-5 py-2.5 text-sm font-medium text-[#f4f4f5] whitespace-nowrap transition-colors duration-150 hover:border-[#52525b] hover:bg-[#1a1a1d]"
+                  className="inline-flex min-h-[52px] items-center gap-2.5 whitespace-nowrap rounded-xl border border-[#36363c] px-6 py-3 text-base font-medium text-[#f4f4f5] transition-colors duration-150 hover:border-[#52525b] hover:bg-white/[0.04]"
                 >
-                  <BookOpen size={16} aria-hidden="true" />
-                  <span>Explore Documentation</span>
+                  <BookOpen size={18} aria-hidden="true" />
+                  <span>Explore documentation</span>
                 </a>
               </div>
             </div>
 
-            <div className="min-w-0 lg:col-span-7">
-              <ProductShowcase />
-            </div>
+            <dl className="divide-y divide-white/[0.08] border-y border-white/[0.08] lg:col-span-6 lg:col-start-7">
+              <div className="grid gap-1 py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
+                <dt className="text-sm text-[#7c7c85]">Platform</dt>
+                <dd className="font-mono text-sm text-[#e4e4e7]">
+                  {SITE_CONFIG.windowsSupport.osRequirement}
+                </dd>
+              </div>
+              <div className="grid gap-1 py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
+                <dt className="text-sm text-[#7c7c85]">Architecture</dt>
+                <dd className="font-mono text-sm text-[#e4e4e7]">
+                  {SITE_CONFIG.windowsSupport.architecture}
+                </dd>
+              </div>
+              <div className="grid gap-1 py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
+                <dt className="text-sm text-[#7c7c85]">Planned formats</dt>
+                <dd className="font-mono text-sm text-[#e4e4e7]">Installer and portable package</dd>
+              </div>
+              <div className="grid gap-1 py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
+                <dt className="text-sm text-[#7c7c85]">Release status</dt>
+                <dd className="font-mono text-sm text-[#e4e4e7]">First public release in preparation</dd>
+              </div>
+            </dl>
           </div>
+        </div>
+
+        <div className={`${CONTAINER} pb-20 lg:pb-28`}>
+          <ProductShowcase />
         </div>
       </section>
 
-      {/* Capability Overview */}
-      <section className="border-b border-white/[0.08] bg-white/[0.02]">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl">
-              <h2 className="text-2xl font-semibold tracking-tight text-[#f4f4f5] sm:text-3xl">
-                Designed to support core software development workflows
-              </h2>
-            </div>
+      {/* Capabilities: bento */}
+      <section className="border-b border-white/[0.08]">
+        <div className={`${CONTAINER} py-20 lg:py-32`}>
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <h2 className="display-md max-w-3xl text-[#f4f4f5]">
+              Designed to support core software development workflows
+            </h2>
             <a
               href={buildPathHref('features')}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#d4d4d8] whitespace-nowrap hover:text-white transition-colors"
+              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-base font-medium text-[#d4d4d8] transition-colors hover:text-white"
             >
               <span>Inspect all capabilities</span>
-              <ArrowRight size={15} aria-hidden="true" />
+              <ArrowRight size={18} aria-hidden="true" />
             </a>
           </div>
 
-          <div className="mt-10 grid gap-px overflow-hidden rounded-lg border border-[#252529] bg-[#252529] sm:grid-cols-2 lg:grid-cols-4">
-            {HOMEPAGE_CAPABILITIES.map((cap) => (
-              <div
-                key={cap.title}
-                className="flex flex-col justify-between bg-[#141416] p-6 transition-colors duration-150 hover:bg-[#18181b]"
-              >
-                <div>
-                  <h3 className="text-base font-semibold text-[#f4f4f5]">
-                    {cap.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#a1a1aa]">
-                    {cap.summary}
-                  </p>
-                </div>
-              </div>
-            ))}
+          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-3">
+            {HOMEPAGE_CAPABILITIES.map((cap, index) => {
+              const Icon = CAPABILITY_ICONS[index % CAPABILITY_ICONS.length];
+              const featured = index === 0;
+              return (
+                <article
+                  key={cap.title}
+                  className={`group flex flex-col justify-between gap-10 rounded-3xl border border-white/[0.08] bg-[#141416] p-6 transition-colors duration-150 hover:border-white/[0.18] hover:bg-[#18181b] sm:p-8 ${capabilitySpan(
+                    index,
+                    HOMEPAGE_CAPABILITIES.length,
+                  )}`}
+                >
+                  <Icon
+                    size={featured ? 32 : 24}
+                    aria-hidden="true"
+                    className="text-[#7c7c85] transition-colors group-hover:text-[#f4f4f5]"
+                  />
+                  <div>
+                    <h3
+                      className={`font-semibold tracking-tight text-[#f4f4f5] ${
+                        featured ? 'text-3xl sm:text-4xl' : 'text-xl'
+                      }`}
+                    >
+                      {cap.title}
+                    </h3>
+                    <p
+                      className={`mt-3 leading-relaxed text-[#a1a1aa] ${
+                        featured ? 'max-w-md text-lg' : 'text-[15px]'
+                      }`}
+                    >
+                      {cap.summary}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* How Agentic Works */}
-      <section className="border-b border-white/[0.08] bg-transparent">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl">
-              <h2 className="text-2xl font-semibold tracking-tight text-[#f4f4f5] sm:text-3xl">
-                How Agentic moves from objective to verified code
-              </h2>
-            </div>
-            <a
-              href={buildPathHref('how-it-works')}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#d4d4d8] whitespace-nowrap hover:text-white transition-colors"
-            >
-              <span>View full 7-step lifecycle</span>
-              <ArrowRight size={15} aria-hidden="true" />
-            </a>
-          </div>
-
-          <ol className="mt-10 grid gap-4 md:grid-cols-5">
-            {HOMEPAGE_WORKFLOW.map((item, idx) => (
-              <li
-                key={item.title}
-                className="relative flex flex-col rounded-lg border border-[#252529] bg-[#141416] p-5"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <h3 className="text-sm font-semibold leading-snug text-[#f4f4f5]">
-                    {item.title}
-                  </h3>
-                  {idx < HOMEPAGE_WORKFLOW.length - 1 && (
-                    <ChevronRight
-                      size={15}
-                      aria-hidden="true"
-                      className="hidden shrink-0 text-[#52525b] md:block"
-                    />
-                  )}
-                </div>
-                <p className="mt-2 text-xs leading-relaxed text-[#a1a1aa]">
-                  {item.description}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* Product Demonstration */}
-      <section className="border-b border-white/[0.08] bg-white/[0.02]">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-          <div className="grid items-stretch gap-8 lg:grid-cols-12">
-            <div className="flex flex-col justify-between lg:col-span-5">
-              <div>
-                <h2 className="text-2xl font-semibold tracking-tight text-[#f4f4f5] sm:text-3xl">
-                  Built for direct oversight of autonomous work
+      {/* Workflow: a true sequence, so the steps are numbered */}
+      <section className="border-b border-white/[0.08]">
+        <div className={`${CONTAINER} py-20 lg:py-32`}>
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-4">
+              <div className="lg:sticky lg:top-32">
+                <h2 className="display-md text-[#f4f4f5]">
+                  How Agentic moves from objective to verified code
                 </h2>
-                <p className="mt-4 text-sm leading-relaxed text-[#b4b4bc] sm:text-base">
-                  The Agentic desktop workspace exposes agent counts, task
-                  queues, token usage, and failed tasks directly in the
-                  Overview screen so nothing runs invisibly.
-                </p>
+                <a
+                  href={buildPathHref('how-it-works')}
+                  className="mt-8 inline-flex items-center gap-2 whitespace-nowrap text-base font-medium text-[#d4d4d8] transition-colors hover:text-white"
+                >
+                  <span>View full 7-step lifecycle</span>
+                  <ArrowRight size={18} aria-hidden="true" />
+                </a>
               </div>
+            </div>
 
-              <dl className="mt-8 divide-y divide-[#252529] border-y border-[#252529]">
-                <div className="py-3.5">
-                  <dt className="text-sm font-medium text-[#f4f4f5]">
-                    Overview Metrics
-                  </dt>
-                  <dd className="mt-1 text-xs leading-relaxed text-[#a1a1aa]">
-                    Live counters track active and idle agents, open and
-                    completed tasks, token requests, and failed or blocked work.
-                  </dd>
-                </div>
-                <div className="py-3.5">
-                  <dt className="text-sm font-medium text-[#f4f4f5]">
-                    Workforce Control
-                  </dt>
-                  <dd className="mt-1 text-xs leading-relaxed text-[#a1a1aa]">
-                    Spawn agents directly or open the Workforce view to inspect
-                    active assignments and progress.
-                  </dd>
-                </div>
-                <div className="py-3.5">
-                  <dt className="text-sm font-medium text-[#f4f4f5]">
-                    Transparent Execution
-                  </dt>
-                  <dd className="mt-1 text-xs leading-relaxed text-[#a1a1aa]">
-                    Every file operation, command run, and review cycle remains
-                    traceable inside your local Windows workspace.
-                  </dd>
-                </div>
+            <ol className="lg:col-span-8">
+              {HOMEPAGE_WORKFLOW.map((item, idx) => (
+                <li
+                  key={item.title}
+                  className="grid grid-cols-[3.5rem_1fr] gap-4 border-t border-white/[0.08] py-8 first:border-t-0 first:pt-0 sm:grid-cols-[6rem_1fr] sm:py-10"
+                >
+                  <span className="font-mono text-2xl text-[#52525b] tabular-nums sm:text-4xl">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <div>
+                    <h3 className="text-2xl font-semibold tracking-tight text-[#f4f4f5] sm:text-3xl">
+                      {item.title}
+                    </h3>
+                    <p className="mt-3 max-w-xl text-base leading-relaxed text-[#a1a1aa] sm:text-lg">
+                      {item.description}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* Oversight */}
+      <section className="border-b border-white/[0.08]">
+        <div className={`${CONTAINER} py-20 lg:py-32`}>
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <h2 className="display-md text-[#f4f4f5]">
+                Built for direct oversight of autonomous work
+              </h2>
+              <p className="mt-6 text-lg leading-relaxed text-[#b4b4bc]">
+                The Agentic desktop workspace exposes agent counts, task queues, token usage, and
+                failed tasks directly in the Overview screen so nothing runs invisibly.
+              </p>
+
+              <dl className="mt-10 divide-y divide-white/[0.08] border-y border-white/[0.08]">
+                {[
+                  {
+                    term: 'Overview Metrics',
+                    detail:
+                      'Live counters track active and idle agents, open and completed tasks, token requests, and failed or blocked work.',
+                  },
+                  {
+                    term: 'Workforce Control',
+                    detail:
+                      'Spawn agents directly or open the Workforce view to inspect active assignments and progress.',
+                  },
+                  {
+                    term: 'Transparent Execution',
+                    detail:
+                      'Every file operation, command run, and review cycle remains traceable inside your local Windows workspace.',
+                  },
+                ].map((row) => (
+                  <div key={row.term} className="py-5">
+                    <dt className="text-base font-semibold text-[#f4f4f5]">{row.term}</dt>
+                    <dd className="mt-1.5 text-[15px] leading-relaxed text-[#a1a1aa]">{row.detail}</dd>
+                  </div>
+                ))}
               </dl>
             </div>
 
             <div className="lg:col-span-7">
-              <div className="flex h-full flex-col justify-between rounded-lg border border-[#252529] bg-[#141416] p-5 sm:p-6">
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#252529] pb-3">
-                    <h3 className="text-sm font-semibold text-[#f4f4f5]">
-                      Overview &amp; Workforce Layout
-                    </h3>
-                    <span className="text-xs text-[#7c7c85]">
-                      Illustrative structure diagram
-                    </span>
+              <div className="flex h-full flex-col justify-between gap-6 rounded-3xl border border-white/[0.08] bg-[#141416] p-5 sm:p-8">
+                <div className="space-y-4">
+                  <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/[0.08]">
+                    {[
+                      { label: 'Active agents', sub: '0 idle' },
+                      { label: 'Open tasks', sub: '0 done' },
+                      { label: 'Tokens', sub: '0 requests' },
+                      { label: 'Failed tasks', sub: '0 blocked' },
+                    ].map((m) => (
+                      <div key={m.label} className="bg-[#0d0d0e] p-5">
+                        <p className="text-sm text-[#7c7c85]">{m.label}</p>
+                        <p className="mt-4 font-mono text-5xl font-medium tracking-tighter text-[#f4f4f5] tabular-nums sm:text-6xl">
+                          0
+                        </p>
+                        <p className="mt-2 text-sm text-[#7c7c85]">{m.sub}</p>
+                      </div>
+                    ))}
                   </div>
 
-                  <div className="mt-4 grid grid-cols-2 divide-y divide-[#252529] rounded border border-[#252529] bg-[#0d0d0e] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-                    <div className="p-3.5">
-                      <p className="text-xs text-[#7c7c85]">Active agents</p>
-                      <p className="mt-1 font-mono text-xl font-semibold text-[#f4f4f5] tabular-nums">
-                        0
-                      </p>
-                      <p className="text-[11px] text-[#7c7c85]">0 idle</p>
-                    </div>
-                    <div className="p-3.5">
-                      <p className="text-xs text-[#7c7c85]">Open tasks</p>
-                      <p className="mt-1 font-mono text-xl font-semibold text-[#f4f4f5] tabular-nums">
-                        0
-                      </p>
-                      <p className="text-[11px] text-[#7c7c85]">0 done</p>
-                    </div>
-                    <div className="p-3.5">
-                      <p className="text-xs text-[#7c7c85]">Tokens</p>
-                      <p className="mt-1 font-mono text-xl font-semibold text-[#f4f4f5] tabular-nums">
-                        0
-                      </p>
-                      <p className="text-[11px] text-[#7c7c85]">0 requests</p>
-                    </div>
-                    <div className="p-3.5">
-                      <p className="text-xs text-[#7c7c85]">Failed tasks</p>
-                      <p className="mt-1 font-mono text-xl font-semibold text-[#f4f4f5] tabular-nums">
-                        0
-                      </p>
-                      <p className="text-[11px] text-[#7c7c85]">0 blocked</p>
-                    </div>
-                  </div>
-
-                  <div className="mt-4 rounded border border-[#252529] bg-[#0d0d0e] p-4">
-                    <div className="flex items-center justify-between border-b border-[#252529] pb-2.5">
-                      <span className="text-xs font-semibold text-[#f4f4f5]">
-                        Workforce
-                      </span>
-                      <span className="text-xs text-[#a1a1aa]">
-                        Open Workforce
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between pt-4">
-                      <p className="text-xs text-[#7c7c85]">
+                  <div className="flex flex-col gap-4 rounded-2xl border border-white/[0.08] bg-[#0d0d0e] p-5 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                      <p className="text-sm font-semibold text-[#f4f4f5]">Workforce</p>
+                      <p className="mt-1 text-sm text-[#7c7c85]">
                         No active agents running until a task or agent is spawned.
                       </p>
-                      <span className="rounded border border-[#36363c] bg-[#1a1a1d] px-3 py-1.5 text-xs font-medium text-[#f4f4f5] whitespace-nowrap">
-                        Spawn agent
-                      </span>
                     </div>
+                    <span className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-xl border border-[#36363c] bg-[#1a1a1d] px-4 py-2.5 text-sm font-medium text-[#f4f4f5]">
+                      Spawn agent
+                    </span>
                   </div>
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#252529] pt-3 text-xs text-[#7c7c85]">
+                <div className="flex flex-col gap-2 text-sm text-[#7c7c85] sm:flex-row sm:items-center sm:justify-between">
                   <span>
-                    Illustrative layout â€” media demonstrations will be published alongside Windows releases
+                    Illustrative layout. Media demonstrations will be published alongside Windows
+                    releases.
                   </span>
                   <a
                     href={buildPathHref('docs', 'understanding-the-dashboard')}
-                    className="font-medium text-[#b4b4bc] hover:text-[#f4f4f5] transition-colors"
+                    className="inline-flex items-center gap-1.5 whitespace-nowrap font-medium text-[#d4d4d8] transition-colors hover:text-white"
                   >
                     Read dashboard documentation
+                    <ArrowUpRight size={15} aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -255,33 +292,28 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Final CTA */}
-      <section className="bg-transparent">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-          <div className="flex flex-col justify-between gap-8 rounded-lg border border-[#252529] bg-[#141416] p-8 sm:p-10 lg:flex-row lg:items-center">
-            <div className="max-w-2xl">
-              <h2 className="text-2xl font-semibold tracking-tight text-[#f4f4f5] sm:text-3xl">
-                Ready to run Agentic Systems on Windows
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#b4b4bc] sm:text-base">
-                Check Windows Installer and Portable release availability,
-                verify checksums, or walk through setup in the Documentation
-                Centre.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+      {/* Final CTA: the one inverted block on the site */}
+      <section>
+        <div className={`${CONTAINER} py-20 lg:py-28`}>
+          <div className="rounded-[2.5rem] bg-[#f4f4f5] px-7 py-14 text-[#0d0d0e] sm:px-14 sm:py-20 lg:px-20 lg:py-28">
+            <h2 className="display-lg max-w-4xl">Ready to run Agentic Systems on Windows</h2>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#3f3f46] sm:text-xl">
+              Check Windows Installer and Portable release availability, verify checksums, or walk
+              through setup in the Documentation Centre.
+            </p>
+            <div className="mt-10 flex flex-wrap items-center gap-3">
               <a
                 href={buildPathHref('download')}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#f4f4f5] px-5 py-2.5 text-sm font-medium text-[#0d0d0e] whitespace-nowrap transition-colors duration-150 hover:bg-white"
+                className="inline-flex min-h-[52px] items-center gap-2.5 whitespace-nowrap rounded-xl bg-[#0d0d0e] px-6 py-3 text-base font-medium text-[#f4f4f5] transition-colors duration-150 hover:bg-[#27272a]"
               >
-                <ArrowDownToLine size={16} aria-hidden="true" />
+                <ArrowDownToLine size={18} aria-hidden="true" />
                 <span>Download for Windows</span>
               </a>
               <a
                 href={buildPathHref('docs')}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-[#36363c] bg-[#1a1a1d] px-5 py-2.5 text-sm font-medium text-[#f4f4f5] whitespace-nowrap transition-colors duration-150 hover:border-[#52525b] hover:bg-[#212125]"
+                className="inline-flex min-h-[52px] items-center gap-2.5 whitespace-nowrap rounded-xl border border-[#0d0d0e]/25 px-6 py-3 text-base font-medium text-[#0d0d0e] transition-colors duration-150 hover:bg-[#0d0d0e]/[0.06]"
               >
-                <span>Read Documentation</span>
+                <span>Read documentation</span>
               </a>
             </div>
           </div>
@@ -290,4 +322,3 @@ export function HomePage() {
     </div>
   );
 }
-
